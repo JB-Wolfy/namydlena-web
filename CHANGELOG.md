@@ -1,5 +1,9 @@
 # Changelog
 
+## Vydání 33 - 28. 11. 2026 - RELEASE `29b162e29a1bf858c861f91f3911c004470bd327`
+- Desktop: košík v hlavičce s produkty - odznak počtu kusů byl přes první číslici ceny („119 Kč“ nešlo přečíst). Odznak je teď v rohu tašky,
+  cena má vlastní místo (ověřeno 1440 px, i s „12“ a „1 234 Kč“). Mobil beze změny (pravidlo jen od 768 px).
+
 ## Vydání 32 - 28. 11. 2026 - RELEASE `ea76d974e4e28eda0992ac6a81850fd3519d3c88`
 - Oprava regrese z vydání 27/29 (mobil): při otevřeném okně košíku, hledání, přihlášení nebo menu (`user-action-visible`, `navigation-window-visible`)
   je hlavička zase nahoře (ne posunutá o lištu) a spodní lišta „Do košíku“ se schová. Předtím zakrývala tlačítko „Pokračovat do košíku“ v okně košíku.
