@@ -14,6 +14,7 @@
   'use strict';
 
   var T = {
+    infoBar: '🚚 Doprava & dárek ZDARMA při nákupu nad 600 Kč 💚',
     igTitle: 'Namydlená Eli na Instagramu',
     igFollow: 'Sledovat @namydlenaeli',
     account: 'Můj účet',
@@ -280,8 +281,15 @@
      of .overall-wrapper puts it below the header on phones and keeps it on top on desktop. ---- */
   function infoBar() {
     var bar = document.getElementById('nm-topbar'), wrap = $('.overall-wrapper');
-    if (!bar || !wrap || bar.parentNode === wrap) return;
-    wrap.insertBefore(bar, wrap.firstChild);
+    if (!wrap) return;
+    if (!bar) { /* the old footer script may be gone: the layer brings its own bar */
+      bar = el('div');
+      bar.id = 'nm-topbar';
+      bar.setAttribute('role', 'note');
+      bar.setAttribute('aria-label', 'Informace');
+      bar.appendChild(el('div', 'nm-topbar__inner')).textContent = T.infoBar;
+    }
+    if (bar.parentNode !== wrap || wrap.firstChild !== bar) wrap.insertBefore(bar, wrap.firstChild);
   }
 
   /* ---- Stock state for the coloured dot: in (skladem) / order / out (nedostupné) ---- */

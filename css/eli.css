@@ -571,6 +571,10 @@ html.eli{
 .eli #nm-topbar{background:var(--eli-softrose);color:var(--eli-ink);border-bottom:0}
 .eli #nm-topbar .nm-topbar__inner{padding:9px 16px;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.02em}
 @media (min-width:768px){.eli #nm-topbar .nm-topbar__inner{font-size:14px}}
+/* The old footer script (pre-redesign) hides the bar on phones (it reads Classic's body class "top-menu-trigger-visible"
+   as an open menu) and switches it to position:fixed. The layer keeps the bar static and visible; js infoBar() places it
+   at the start of .overall-wrapper, i.e. below the fixed phone header. Checked 390 / 1440 px, Classic, 28. 11. 2026. */
+.eli #nm-topbar{display:block !important;position:static !important;z-index:auto !important;pointer-events:auto}
 .eli .top-navigation-bar{background:var(--eli-cream);border-top:0;border-bottom:1px solid var(--eli-border);color:var(--eli-muted)}
 .eli .top-navigation-bar a,.eli .top-navigation-bar .top-nav-button{color:var(--eli-muted);font-size:13px;letter-spacing:.02em}
 .eli .top-navigation-bar a:hover,.eli .top-navigation-bar .top-nav-button:hover{color:var(--eli-forest)}
