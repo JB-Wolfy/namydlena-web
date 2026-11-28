@@ -659,6 +659,13 @@ html.eli{
 /* one menu: on desktop the top bar (contacts, pages, login) gives way; pages joined the main menu, the rest is in the footer */
 @media (min-width:768px){.eli .top-navigation-bar{display:none}}
 .eli .navigation-buttons .cart-price{font-family:var(--eli-sans);font-size:15px;text-transform:none;color:var(--eli-ink)}
+/* desktop header cart with items (.full, checked on product page at 1440 px): Shoptet pins the count badge at left:18px,
+   right over the first digit of the price; badge goes to the bag's corner, price gets its own space */
+@media (min-width:768px){
+  .eli .navigation-buttons .cart-count{width:auto;gap:12px;padding:0 4px}
+  .eli .navigation-buttons .cart-count i{left:14px;right:auto;top:-7px}
+  .eli .navigation-buttons .cart-price{white-space:nowrap}
+}
 @media (min-width:768px){
   .eli #navigation{height:52px;border-top:1px solid var(--eli-border)}
   .eli .navigation-in{background:transparent;position:static;width:auto}
