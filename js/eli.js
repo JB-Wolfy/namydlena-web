@@ -306,6 +306,9 @@
     var ask = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask, { passive: true });
+    window.addEventListener('load', ask);
+    /* the bar wraps to two lines once Poppins loads; follow its real height */
+    if ('ResizeObserver' in window) new ResizeObserver(ask).observe(bar);
   }
 
   /* ---- Stock state for the coloured dot: in (skladem) / order / out (nedostupné) ---- */
