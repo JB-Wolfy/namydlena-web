@@ -1,5 +1,11 @@
 # Changelog
 
+## Vydání 26 - 28. 11. 2026 - RELEASE `7dbb7f9ef0208d3c1a6b29a163c25207a1bcac98`
+- Úvodní stránka, „Vyber si podle chvíle“: editorial dlaždice. Fotka bez zeleného pruhu, pod ní název v PT Serif 24 px (bez kapitálek) a tenká šipka Lucide.
+  Celá dlaždice je jeden odkaz. Hover jen na zařízeních s myší: fotka 1.03 (ořez přes clip-path, bez wrapperu) a šipka +4 px, 250 ms. Reduced motion bez animace, focus = linka kolem dlaždice.
+  Mobil: pod sebou, fotky 3:2, žádný carousel. Od 768 px tři čtverce vedle sebe (mezera 28, od 1100 px 32).
+- Pořadí dlaždic: Denní péče, Rituály, Dárky (obsah Titulní strany v Shoptetu, `home.html`).
+
 ## Vydání 25 - 28. 11. 2026 - RELEASE `1e3a37de3ec2c2dfb49969923a13a7af9058ce5a`
 - Úvodní stránka, Hodnocení obchodu: JS `homepageRatings` načte z `/hodnoceni-obchodu/` průměr, počet a 3 nejnovější hodnocení
   (text beze změny, jméno jako „Eva K.“). Nové hodnocení se na úvodní stránce objeví samo. Statické HTML v bloku zůstává jako záloha.
