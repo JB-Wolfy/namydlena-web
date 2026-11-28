@@ -231,18 +231,33 @@ html.eli{
   .eli .eli-cat__links a{min-height:32px}
 }
 
-/* ----- 3.2b Category tiles: square photo, name on a forest band at the bottom, whole tile = link.
-   Mobile: swipeable row with the next tile peeking; desktop: three in a row. ----- */
-.eli .eli-tiles{display:flex;gap:12px;margin:0 calc(-1 * var(--eli-gutter));padding:0 var(--eli-gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--eli-gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.eli .eli-tiles::-webkit-scrollbar{display:none}
-.eli .eli-tile{position:relative;flex:0 0 78%;display:block;aspect-ratio:1/1;border-radius:var(--eli-r-photo);overflow:hidden;scroll-snap-align:start;background:var(--eli-silver);text-decoration:none}
-.eli .eli-tiles .eli-tile__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .6s ease}
-.eli .eli-tile__label{position:absolute;left:0;right:0;bottom:0;padding:16px 12px;background:color-mix(in srgb,var(--eli-forest) 82%,transparent);color:var(--eli-cream);font-family:var(--eli-sans);font-weight:500;font-size:14px;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;text-align:center}
-.eli .eli-tile:hover .eli-tile__photo{transform:scale(1.04)}
-.eli .eli-tile:focus-visible{outline:2px solid var(--eli-forest);outline-offset:3px}
+/* ----- 3.2b Category tiles ("Kde začít"): editorial - photo, then the name in PT Serif with a thin arrow.
+   Whole tile = one link (photo + name + arrow). No band, no shadow, no frame.
+   Mobile: one column, 4:3 photos (no carousel); from 768 px three equal squares.
+   Hover zoom without a wrapper: the photo scales 1.03 and its clip-path shrinks by the same factor,
+   so the visible box stays exactly where it was (inset = (1 - 1/1.03) / 2 = 1.4563 %).
+   Checked on the homepage, template Classic, 28. 11. 2026. ----- */
+.eli .eli-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.eli .eli-tile{display:block;color:var(--eli-forest);text-decoration:none !important}
+.eli .eli-tiles .eli-tile__photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;border-radius:var(--eli-r-photo);background:var(--eli-silver);clip-path:inset(0 round var(--eli-r-photo));transition:transform .25s ease,clip-path .25s ease}
+.eli .eli-tile__label{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:var(--eli-serif);font-weight:400;font-size:24px;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--eli-forest)}
+.eli .eli-tile__label::after{content:"";flex:0 0 auto;width:20px;height:20px;background-color:currentColor;-webkit-mask:url(../img/icons/lucide/arrow-right.svg) center/contain no-repeat;mask:url(../img/icons/lucide/arrow-right.svg) center/contain no-repeat;transition:transform .25s ease}
+.eli .eli-tile:focus-visible{outline:2px solid var(--eli-forest);outline-offset:6px;border-radius:var(--eli-r-photo)}
+.eli .eli-tile:focus-visible .eli-tile__label::after{transform:translateX(4px)}
+@media (hover:hover) and (pointer:fine){
+  .eli .eli-tile:hover .eli-tile__photo{transform:scale(1.03);clip-path:inset(1.4563% round 3.9px)}
+  .eli .eli-tile:hover .eli-tile__label::after{transform:translateX(4px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .eli .eli-tiles .eli-tile__photo,.eli .eli-tile__label::after{transition:none}
+  .eli .eli-tile:hover .eli-tile__photo{transform:none;clip-path:inset(0 round var(--eli-r-photo))}
+}
 @media (min-width:768px){
-  .eli .eli-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;overflow:visible}
-  .eli .eli-tile__label{padding:18px 12px;font-size:15px}
+  .eli .eli-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .eli .eli-tiles .eli-tile__photo{aspect-ratio:1/1}
+}
+@media (min-width:1100px){
+  .eli .eli-tiles{gap:32px}
 }
 
 /* ----- 3.3 Pillars: on the page colour between two rules; the icon is as tall as its text ----- */
