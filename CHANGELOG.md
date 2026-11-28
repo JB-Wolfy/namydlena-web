@@ -1,5 +1,11 @@
 # Changelog
 
+## Vydání 32 - 28. 11. 2026 - RELEASE `ea76d974e4e28eda0992ac6a81850fd3519d3c88`
+- Oprava regrese z vydání 27/29 (mobil): při otevřeném okně košíku, hledání, přihlášení nebo menu (`user-action-visible`, `navigation-window-visible`)
+  je hlavička zase nahoře (ne posunutá o lištu) a spodní lišta „Do košíku“ se schová. Předtím zakrývala tlačítko „Pokračovat do košíku“ v okně košíku.
+- Okno košíku na mobilu: produkt jako řádek seznamu (fotka 64 px, název PT Serif, cena, množství, křížek), poznámka k dopravě zdarma nad tlačítkem,
+  tlačítko „Pokračovat do košíku“ přes celou šířku. Desktop beze změny.
+
 ## Vydání 31 - 28. 11. 2026 - RELEASE `50743f4d25cc4762f9834b612232f1a57ab488cc`
 - Rámeček u ceny produktu: „Doprava zdarma při nákupu **od** 600 Kč“, stejně jako lišta. Shoptet má dopravu zdarma od 600 Kč včetně
   (Nastavení > Způsoby dopravy; potvrzuje i košík: 119 Kč + „ještě 481 Kč“). Obsahuje i vydání 30 (ikona a text lišty).
