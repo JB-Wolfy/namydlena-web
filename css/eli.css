@@ -569,7 +569,7 @@ html.eli{
 
 /* 5.3 Info bar (the shop's own #nm-topbar from the header code) and the contact bar */
 .eli #nm-topbar{background:var(--eli-softrose);color:var(--eli-ink);border-bottom:0}
-.eli #nm-topbar .nm-topbar__inner{padding:9px 16px;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.02em}
+.eli #nm-topbar .nm-topbar__inner{max-width:1200px;margin:0 auto;padding:9px 16px;text-align:center;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.02em}
 @media (min-width:768px){.eli #nm-topbar .nm-topbar__inner{font-size:14px}}
 /* The old footer script (pre-redesign) hides the bar on phones (it reads Classic's body class "top-menu-trigger-visible"
    as an open menu) and switches it to position:fixed. The layer keeps the bar static and visible; js infoBar() places it
@@ -680,9 +680,8 @@ html.eli{
 .eli .products-block .p-tools .btn:not(.btn-icon):hover{background-color:var(--eli-forest);border-color:var(--eli-forest);color:var(--eli-cream)}
 .eli .products-block .p-desc{display:none}
 .eli .flag{padding:5px 12px;border:1px solid var(--eli-forest);border-radius:999px;background-color:var(--eli-cream) !important;color:var(--eli-forest) !important;font-family:var(--eli-sans);font-size:13px;font-weight:500;line-height:1.2;letter-spacing:.08em;text-transform:uppercase}
-/* no discounts on the web (Web Plan section 1): discount flag and the newsletter "100 Kč" slide-up */
-.eli .flag.flag-discount,
-.eli :is(.se-webform-v2-slideup-trigger,.se-webform-v2-slideup-container){display:none !important}
+/* no discounts on the web (Web Plan section 1): discount flag (the newsletter slide-up loader was removed from the footer 28. 11. 2026) */
+.eli .flag.flag-discount{display:none !important}
 
 /* 5.6 Footer: the one forest surface every page has.
    No logo image (the wordmark sits under the search, js/eli.js); columns get the room. */

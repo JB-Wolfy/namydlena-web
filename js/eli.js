@@ -517,6 +517,9 @@
     go.addEventListener('click', function () { btn.click(); });
     bar.appendChild(go);
     document.body.appendChild(bar);
+    /* first state right away (the observer can report late when the tab is in the background) */
+    var r0 = btn.getBoundingClientRect();
+    if (mobile.matches && (r0.top > window.innerHeight || r0.bottom < 0)) bar.classList.add('is-on');
     new IntersectionObserver(function (e) {
       /* phone + tablet: the bar shows whenever the real button is out of view (also before it, so the price
          is visible on the first screen); desktop (1100+): price and button are in the first screen, bar only after it */
