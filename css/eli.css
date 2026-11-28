@@ -575,6 +575,7 @@ html.eli{
    as an open menu) and switches it to position:fixed. The layer keeps the bar static and visible; js infoBar() places it
    at the start of .overall-wrapper, i.e. below the fixed phone header. Checked 390 / 1440 px, Classic, 28. 11. 2026. */
 .eli #nm-topbar{display:block !important;position:static !important;z-index:auto !important;pointer-events:auto}
+.eli .ordering-process #nm-topbar{display:none !important} /* cart + checkout stay distraction-free; the cart gets its own free-shipping countdown */
 .eli .top-navigation-bar{background:var(--eli-cream);border-top:0;border-bottom:1px solid var(--eli-border);color:var(--eli-muted)}
 .eli .top-navigation-bar a,.eli .top-navigation-bar .top-nav-button{color:var(--eli-muted);font-size:13px;letter-spacing:.02em}
 .eli .top-navigation-bar a:hover,.eli .top-navigation-bar .top-nav-button:hover{color:var(--eli-forest)}
