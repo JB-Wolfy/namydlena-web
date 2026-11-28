@@ -39,6 +39,10 @@
     stickyCta: 'Do košíku',
     brandTag: 'autorská kosmetika z Beskyd',
     blogMore: 'Číst dál',
+    /* homepage shop ratings (homepageRatings) */
+    ratingsUrl: '/hodnoceni-obchodu/',
+    ratingsShow: 3,
+    ratingsCount: 'hodnocení obchodu',
     /* links from the top bar that join the main menu (the rest stays in the footer) */
     menuExtra: [
       { href: '/muj-pribeh/', label: 'Můj příběh' },
@@ -218,6 +222,56 @@
       });
       if (section && slot.children.length) section.hidden = false;
     }).catch(function (e) { if (window.console) console.warn('[eli] homepageBlog: ' + e.message); });
+  }
+
+  /* ---- Homepage shop ratings: newest reviews, average and count from /hodnoceni-obchodu/.
+     The static HTML block stays as the fallback when the fetch fails. Texts unchanged, names "Jméno P." ---- */
+  function homepageRatings() {
+    var sec = $('.eli-sec--ratings');
+    if (!sec || sec.dataset.eliDone || !window.fetch) return;
+    sec.dataset.eliDone = '1';
+    var head = $('.eli-rating', sec), list = $('.eli-reviews', sec);
+    if (!list) return;
+    var starsSpan = function (n, full) {
+      var s = el('span', 'eli-stars');
+      s.setAttribute('role', 'img');
+      s.setAttribute('aria-label', String(n).replace('.', ',') + ' z 5 hvězdiček');
+      if (n < 5) s.style.width = (n / 5 * full) + 'px';
+      return s;
+    };
+    fetch(T.ratingsUrl, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+      if (!html) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var votes = Array.prototype.slice.call(doc.querySelectorAll('.ratingsList .vote-wrap')).map(function (v) {
+        var text = $('.vote-content', v), name = $('[data-testid="textRatingAuthor"]', v);
+        var date = ($('.vote-header', v) || v).textContent.match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
+        if (!text || !text.textContent.trim()) return null;
+        var parts = name ? name.textContent.trim().split(/\s+/) : [];
+        return {
+          text: text.textContent.trim(),
+          name: parts.length > 1 ? parts[0] + ' ' + parts[parts.length - 1].charAt(0) + '.' : (parts[0] || ''),
+          date: date ? date[1] + '. ' + date[2] + '. ' + date[3] : '',
+          stars: $$('.star-on', v).length || 5
+        };
+      }).filter(Boolean).slice(0, T.ratingsShow);
+      if (!votes.length) return;
+      list.textContent = '';
+      votes.forEach(function (v) {
+        var f = el('figure', 'eli-review');
+        f.appendChild(starsSpan(v.stars, 98));
+        f.appendChild(el('blockquote')).textContent = v.text;
+        f.appendChild(el('figcaption')).textContent = [v.name, v.date].filter(Boolean).join('\u00a0 · \u00a0');
+        list.appendChild(f);
+      });
+      var avg = $('.rate-average', doc), count = $('.stars-label', doc);
+      if (head && avg && count) {
+        var a = avg.textContent.trim(), n = parseInt(count.textContent, 10);
+        if (!n) return;
+        head.textContent = '';
+        head.appendChild(starsSpan(parseFloat(a.replace(',', '.')) || 5, 120));
+        head.appendChild(document.createTextNode(' ' + a + ' z 5 \u00a0·\u00a0 ' + n + ' ' + T.ratingsCount));
+      }
+    }).catch(function (e) { if (window.console) console.warn('[eli] homepageRatings: ' + e.message); });
   }
 
   /* ---- Stock state for the coloured dot: in (skladem) / order / out (nedostupné) ---- */
@@ -572,7 +626,7 @@
     show(!!location.hash);
   }
 
-  var FEATURES = [badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, homepagePicks, homepageBlog, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs];
+  var FEATURES = [badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs];
 
   function run() {
     FEATURES.forEach(function (f) {
