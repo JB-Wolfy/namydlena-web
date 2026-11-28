@@ -1,5 +1,10 @@
 # Changelog
 
+## Vydání 29 - 28. 11. 2026 - RELEASE `3c2e8507e6b541be4d2dca666b5725d612915861`
+- Informační lišta je na mobilu zase úplně nahoře, nad názvem, košíkem a menu (jak ji měl Kuba dřív). Pevná hlavička Classicu jede pod ní
+  (`--eli-bar-off` = výška lišty minus scroll); po odscrollování je hlavička nahoře jako dřív. Výšku lišty hlídá ResizeObserver (zalomení po načtení písma).
+  V košíku a pokladně lišta není. Desktop beze změny.
+
 ## Vydání 28 - 28. 11. 2026 - RELEASE `4109000ba78978e105ca66c520fceeb44b219de5`
 - Úklid po odstranění starých skriptů ze Shoptetu: pryč pravidlo skrývající slide-up SmartEmailingu (loader smazán ze Zápatí, archiv `snippets/smartemailing-slideup-archived.html`).
   Informační lištu vycentruje a omezí šířkou vrstva sama, takže starý `<style>` „NM topbar“ v Záhlaví jde smazat.
