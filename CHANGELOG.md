@@ -1,5 +1,9 @@
 # Changelog
 
+## Vydání 30 - 28. 11. 2026 - RELEASE `606809e8da9f0cb81af6421718c1516d34e3a707`
+- Informační lišta: ikona Lucide truck-electric a kratší text „Doprava ZDARMA při nákupu od 600 Kč“ (Kuba). Na mobilu (360/390 px) i desktopu na jeden řádek.
+  Text je v `T.infoBar`; lištu teď vždy staví vrstva.
+
 ## Vydání 29 - 28. 11. 2026 - RELEASE `3c2e8507e6b541be4d2dca666b5725d612915861`
 - Informační lišta je na mobilu zase úplně nahoře, nad názvem, košíkem a menu (jak ji měl Kuba dřív). Pevná hlavička Classicu jede pod ní
   (`--eli-bar-off` = výška lišty minus scroll); po odscrollování je hlavička nahoře jako dřív. Výšku lišty hlídá ResizeObserver (zalomení po načtení písma).
