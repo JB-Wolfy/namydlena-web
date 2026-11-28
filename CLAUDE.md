@@ -24,6 +24,7 @@ Při vývoji používej **commit sha** (jsDelivr ho servíruje hned a napořád)
 ## Vydání a návrat
 
 1. Otestuj náhled na 390 px a 1440 px (mobil má přednost) + celý průchod košíkem, pokud se sahalo na košík.
+   Na mobilu vždy otevři i **okno košíku, menu a hledání**, nejen samotné stránky (poučení z vydání 32).
 2. Zapiš změnu do `CHANGELOG.md` (datum + sha), pushni do `main`.
 3. V loaderu v Shoptetu nastav `RELEASE = '<celé sha commitu>'`. Návrat = vrátit předchozí sha.
    Předtím sha „zahřej“: jsDelivr první minuty po pushi u nového commitu občas vrací chybu.
@@ -74,7 +75,8 @@ verzují se samy s vydáním.
 
 - Tykání, hlas Eli v první osobě. Žádné dlouhé pomlčky, jen ` - `. Žádná AI klišé.
 - Texty produktů se nevymýšlí: jsou v Shoptetu v „Podrobném popisu“ s pevnou kostrou H2/H3, kód je jen styluje.
-- Žádná léčebná tvrzení, žádné „dermatologicky testováno“, „detox“, „non-toxic“, „hypoalergenní“.
+- Žádná léčebná tvrzení, žádné „dermatologicky testováno“, „detox“, „non-toxic“, „hypoalergenní“,
+  „testováno dle EU směrnic“ (soulad s nařízením 1223/2009 je zákonná povinnost, ne přednost; odstraněno 28. 11. z balzámu třešeň a Vánočního třešňového balíčku).
 - Recenze jen skutečné a beze změny textu. Na webu nikdy AI fotka Eli. Žádné slevy a slevové odznaky.
 - Klub se na webu nepropaguje, dokud ho Kuba nepotvrdí.
 
@@ -96,6 +98,17 @@ Další na řadě:
 0. Popisy ostatních produktů do kostry s H2 (pak mají rejstřík).
 1. Košík: odpočet do dopravy zdarma (600 Kč) ve stylu webu, upsell, hláška k dárku.
 2. Atlas `/atlas-surovin/` je live; nový výrobek / surovina / rozcestník podle **`docs/ATLAS.md`**. Další kapitoly s INCI. Kvíz B.U.B.L.I.N.A., Worker.
+
+Z auditu 28. 11. (seřazeno podle dopadu na prodej):
+- **Kategorie:** Shoptetí blok „Nejprodávanější“ nad výpisem je duplicita (chybí fotka, staré názvy), produkty začínají až kolem 800 px.
+  Skrýt v CSS, výpis hned pod chipy podkategorií.
+- **Hero úvodní stránky:** jeden řádek s hvězdičkami (5,0 · počet hodnocení, čte se z hodnocení) pod CTA. Teď je hodnocení až skoro dole.
+- **Odznaky:** „TIP“ mají 3 ze 4 produktů, tím ztrácí význam. Pravidlo: max. jeden odznak na kartu, TIP jen u jednoho produktu
+  v kategorii, jinak nic. Příznaky nastavuje Kuba v adminu, CSS jen pojistka (zobrazit max. jeden).
+- **Prázdné stavy:** „Buďte první, kdo napíše…“ vyká, zbytek webu tyká. Prázdná Diskuze u produktu je šum - schovat, když je prázdná,
+  a místo ní odkaz „Zeptej se Eli“. Pozor: hodnocení a diskuze jsou teď „vždy viditelné“ (HANDOFF), změnit vědomě.
+- **Fotky produktů:** míchá se staré 1:1 na bílém a nové 4:5 na kameni. Řeší relabel (fotky = Kuba), CSS nesjednocovat ořezem.
+- **Drobnost:** přepínač atmosfér na desktopu se láme 3+1, má být 2×2.
 
 Admin kódy od 28. 11.: Záhlaví = jen loader vrstvy + Clarity, Zápatí prázdné (lištu dopravy řídí `infoBar` v eli.js).
 
