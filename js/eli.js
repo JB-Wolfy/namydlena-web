@@ -14,7 +14,7 @@
   'use strict';
 
   var T = {
-    infoBar: '🚚 Doprava & dárek ZDARMA při nákupu nad 600 Kč 💚',
+    infoBar: 'Doprava ZDARMA při nákupu od 600\u00a0Kč', /* icon truck-electric comes from CSS */
     igTitle: 'Namydlená Eli na Instagramu',
     igFollow: 'Sledovat @namydlenaeli',
     account: 'Můj účet',
@@ -290,8 +290,10 @@
       bar.id = 'nm-topbar';
       bar.setAttribute('role', 'note');
       bar.setAttribute('aria-label', 'Informace');
-      bar.appendChild(el('div', 'nm-topbar__inner')).textContent = T.infoBar;
+      bar.appendChild(el('div', 'nm-topbar__inner'));
     }
+    var inner = $('.nm-topbar__inner', bar);
+    if (inner && inner.textContent !== T.infoBar) inner.textContent = T.infoBar;
     if (document.body.firstElementChild !== bar) document.body.insertBefore(bar, document.body.firstChild);
     bar.style.removeProperty('margin-top');
     var root = document.documentElement, ticking = false;

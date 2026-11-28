@@ -569,7 +569,8 @@ html.eli{
 
 /* 5.3 Info bar (the shop's own #nm-topbar from the header code) and the contact bar */
 .eli #nm-topbar{background:var(--eli-softrose);color:var(--eli-ink);border-bottom:0}
-.eli #nm-topbar .nm-topbar__inner{max-width:1200px;margin:0 auto;padding:9px 16px;text-align:center;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.02em}
+.eli #nm-topbar .nm-topbar__inner{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1200px;margin:0 auto;padding:9px 16px;text-align:center;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.02em}
+.eli #nm-topbar .nm-topbar__inner::before{content:"";flex:0 0 auto;width:18px;height:18px;background-color:currentColor;-webkit-mask:url(../img/icons/lucide/truck-electric.svg) center/contain no-repeat;mask:url(../img/icons/lucide/truck-electric.svg) center/contain no-repeat}
 @media (min-width:768px){.eli #nm-topbar .nm-topbar__inner{font-size:14px}}
 /* The old footer script (pre-redesign) hides the bar on phones (it reads Classic's body class "top-menu-trigger-visible"
    as an open menu) and switches it to position:fixed. The layer keeps the bar static and visible; js infoBar() puts it first in <body>
