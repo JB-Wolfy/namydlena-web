@@ -97,5 +97,5 @@ Další na řadě:
 1. Košík: odpočet do dopravy zdarma (600 Kč) ve stylu webu, upsell, hláška k dárku.
 2. Atlas `/atlas-surovin/` je live; nový výrobek / surovina / rozcestník podle **`docs/ATLAS.md`**. Další kapitoly s INCI. Kvíz B.U.B.L.I.N.A., Worker.
 
-Otevřené od Kuby: testovací článek v Zápisníku skrýt; deodoranty „Skladem“ vs. text o předobjednávce;
+Otevřené od Kuby: smazat starý skript lišty v admin > HTML kód > Zápatí (lištu teď řídí `infoBar` v eli.js); deodoranty „Skladem“ vs. text o předobjednávce;
 datum poslední objednávky do Vánoc (informační lišta).

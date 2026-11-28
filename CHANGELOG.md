@@ -1,5 +1,13 @@
 # Changelog
 
+## Vydání 27 - 28. 11. 2026 - RELEASE `aa758e1083c91f73bfd67c981f0fb1da12436421`
+- Informační lišta „Doprava & dárek ZDARMA nad 600 Kč“ je vidět i na mobilu (pod pevnou hlavičkou). Starý skript v patičce ji na mobilu schovával
+  (třídu Classicu `top-menu-trigger-visible` četl jako otevřené menu). Vrstva ji drží statickou (`infoBar` + CSS `!important`) a umí ji i vytvořit,
+  takže starý skript v Zápatí jde smazat. V košíku a pokladně je lišta skrytá.
+- Produkt na mobilu a tabletu: lišta s názvem, cenou a „Do košíku“ je dole vidět hned od první obrazovky, dokud není vidět skutečné tlačítko.
+- Název produktu normálním písmem (bez kapitálek), jako v kartách a dlaždicích.
+- Zápisník na úvodní stránce až od 2 článků. Testovací článek skrytý v Shoptetu.
+
 ## Vydání 26 - 28. 11. 2026 - RELEASE `7dbb7f9ef0208d3c1a6b29a163c25207a1bcac98`
 - Úvodní stránka, „Vyber si podle chvíle“: editorial dlaždice. Fotka bez zeleného pruhu, pod ní název v PT Serif 24 px (bez kapitálek) a tenká šipka Lucide.
   Celá dlaždice je jeden odkaz. Hover jen na zařízeních s myší: fotka 1.03 (ořez přes clip-path, bez wrapperu) a šipka +4 px, 250 ms. Reduced motion bez animace, focus = linka kolem dlaždice.
