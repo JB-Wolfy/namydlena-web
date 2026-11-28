@@ -1,5 +1,9 @@
 # Changelog
 
+## Vydání 31 - 28. 11. 2026 - RELEASE `50743f4d25cc4762f9834b612232f1a57ab488cc`
+- Rámeček u ceny produktu: „Doprava zdarma při nákupu **od** 600 Kč“, stejně jako lišta. Shoptet má dopravu zdarma od 600 Kč včetně
+  (Nastavení > Způsoby dopravy; potvrzuje i košík: 119 Kč + „ještě 481 Kč“). Obsahuje i vydání 30 (ikona a text lišty).
+
 ## Vydání 30 - 28. 11. 2026 - RELEASE `606809e8da9f0cb81af6421718c1516d34e3a707`
 - Informační lišta: ikona Lucide truck-electric a kratší text „Doprava ZDARMA při nákupu od 600 Kč“ (Kuba). Na mobilu (360/390 px) i desktopu na jeden řádek.
   Text je v `T.infoBar`; lištu teď vždy staví vrstva.
