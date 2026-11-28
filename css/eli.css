@@ -233,13 +233,13 @@ html.eli{
 
 /* ----- 3.2b Category tiles ("Kde začít"): editorial - photo, then the name in PT Serif with a thin arrow.
    Whole tile = one link (photo + name + arrow). No band, no shadow, no frame.
-   Mobile: one column, 4:3 photos (no carousel); from 768 px three equal squares.
+   Mobile: one column, 3:2 photos (no carousel); from 768 px three equal squares.
    Hover zoom without a wrapper: the photo scales 1.03 and its clip-path shrinks by the same factor,
    so the visible box stays exactly where it was (inset = (1 - 1/1.03) / 2 = 1.4563 %).
    Checked on the homepage, template Classic, 28. 11. 2026. ----- */
 .eli .eli-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
 .eli .eli-tile{display:block;color:var(--eli-forest);text-decoration:none !important}
-.eli .eli-tiles .eli-tile__photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;border-radius:var(--eli-r-photo);background:var(--eli-silver);clip-path:inset(0 round var(--eli-r-photo));transition:transform .25s ease,clip-path .25s ease}
+.eli .eli-tiles .eli-tile__photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 35%;border-radius:var(--eli-r-photo);background:var(--eli-silver);clip-path:inset(0 round var(--eli-r-photo));transition:transform .25s ease,clip-path .25s ease}
 .eli .eli-tile__label{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:var(--eli-serif);font-weight:400;font-size:24px;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--eli-forest)}
 .eli .eli-tile__label::after{content:"";flex:0 0 auto;width:20px;height:20px;background-color:currentColor;-webkit-mask:url(../img/icons/lucide/arrow-right.svg) center/contain no-repeat;mask:url(../img/icons/lucide/arrow-right.svg) center/contain no-repeat;transition:transform .25s ease}
 .eli .eli-tile:focus-visible{outline:2px solid var(--eli-forest);outline-offset:6px;border-radius:var(--eli-r-photo)}
