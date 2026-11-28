@@ -290,6 +290,12 @@
       bar.appendChild(el('div', 'nm-topbar__inner')).textContent = T.infoBar;
     }
     if (bar.parentNode !== wrap || wrap.firstChild !== bar) wrap.insertBefore(bar, wrap.firstChild);
+    /* phones: Classic pads the wrapper more than the fixed header is tall (69 vs 51 px off the homepage);
+       pull the bar up so it sits right under the header */
+    var nav = $('.top-navigation-bar');
+    var gap = nav && getComputedStyle(nav).position === 'fixed'
+      ? parseFloat(getComputedStyle(wrap).paddingTop) - nav.getBoundingClientRect().height : 0;
+    bar.style.setProperty('margin-top', gap > 0 ? -gap + 'px' : '0px', 'important');
   }
 
   /* ---- Stock state for the coloured dot: in (skladem) / order / out (nedostupné) ---- */
