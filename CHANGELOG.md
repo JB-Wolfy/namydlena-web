@@ -1,5 +1,9 @@
 # Changelog
 
+## Vydání 25 - 28. 11. 2026 - RELEASE `1e3a37de3ec2c2dfb49969923a13a7af9058ce5a`
+- Úvodní stránka, Hodnocení obchodu: JS `homepageRatings` načte z `/hodnoceni-obchodu/` průměr, počet a 3 nejnovější hodnocení
+  (text beze změny, jméno jako „Eva K.“). Nové hodnocení se na úvodní stránce objeví samo. Statické HTML v bloku zůstává jako záloha.
+
 ## Vydání 24 - 22. 11. 2026 - RELEASE `90fc114dc07980c3e2f0b1759a05cb90968285c4`
 - Patička: sloupce začínají na stejné hraně jako logo v hlavičce a copyright (Classic nechával vlevo 275 px pro logo, které je skryté).
   Prázdná buňka „Instagram“ v patičce schovaná (fotky jsou v pruhu nad patičkou).
