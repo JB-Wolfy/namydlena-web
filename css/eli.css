@@ -581,6 +581,28 @@ html.eli{
 @media (max-width:767px){
   .eli .top-navigation-bar{top:var(--eli-bar-off,0px) !important}
   .eli #header{top:calc(50px + var(--eli-bar-off,0px)) !important}
+  /* a popup or the menu covers the page from the top: the header goes back to 0 so it sits on the popup's own 50 px */
+  .eli :is(.user-action-visible,.navigation-window-visible) .top-navigation-bar{top:0 !important}
+  .eli :is(.user-action-visible,.navigation-window-visible) #header{top:50px !important}
+
+  /* Cart widget (tap on the cart icon): Shoptet's table row and empty 670 px list become a calm list,
+     free-shipping note and a full-width button at the bottom. Product page, Classic, 390 px, 28. 11. 2026. */
+  .eli #cart-widget{background:var(--eli-cream)}
+  .eli #cart-widget .cart-widget-products{padding:8px var(--eli-gutter) 0}
+  .eli #cart-widget .cart-widget-product{display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"img name del" "img qty qty";gap:6px 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--eli-border)}
+  .eli #cart-widget .cart-widget-product > div{display:block;padding:0;border:0;width:auto;vertical-align:top}
+  .eli #cart-widget .cart-widget-product-image{grid-area:img}
+  .eli #cart-widget .cart-widget-product-image img{display:block;width:64px;height:64px;object-fit:cover;border-radius:var(--eli-r-photo)}
+  .eli #cart-widget .cart-widget-product-name{grid-area:name;display:flex !important;flex-direction:column;gap:2px;text-align:left}
+  .eli #cart-widget .cart-widget-product-name strong{font-weight:400}
+  .eli #cart-widget .cart-widget-product-name a{font-family:var(--eli-serif);font-size:16px;line-height:1.3;color:var(--eli-forest);text-decoration:none}
+  .eli #cart-widget .cart-widget-product-name span{font-weight:500;font-size:15px;color:var(--eli-ink)}
+  .eli #cart-widget .cart-widget-product-amount{grid-area:qty;display:flex !important;align-items:center;gap:8px}
+  .eli #cart-widget .cart-widget-product-unit{display:none !important}
+  .eli #cart-widget .cart-widget-product-delete{grid-area:del}
+  .eli #cart-widget .cart-free-shipping{left:var(--eli-gutter);right:var(--eli-gutter);width:auto;padding:12px 0;border-top:1px solid var(--eli-border);font-size:14px;line-height:1.45;text-align:center;color:var(--eli-ink)}
+  .eli #cart-widget .cart-widget-button{padding:12px var(--eli-gutter) calc(14px + env(safe-area-inset-bottom));background:var(--eli-cream)}
+  .eli #cart-widget .cart-widget-button .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;background:var(--eli-forest);border-color:var(--eli-forest);color:var(--eli-cream);font-family:var(--eli-sans);font-weight:500;font-size:16px;letter-spacing:.03em;text-transform:none}
 }
 .eli .top-navigation-bar{background:var(--eli-cream);border-top:0;border-bottom:1px solid var(--eli-border);color:var(--eli-muted)}
 .eli .top-navigation-bar a,.eli .top-navigation-bar .top-nav-button{color:var(--eli-muted);font-size:13px;letter-spacing:.02em}
@@ -877,6 +899,10 @@ html.eli{
 /* hidden = truly gone (iOS toolbars used to reveal its top line); shown only past the cart button */
 .eli .eli-sticky.is-on{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
 .eli .eli-sticky__text{display:flex;flex-direction:column;min-width:0}
+/* Shoptet popups (cart widget, login, search) and the open mobile menu: no sticky buy bar over them
+   (it hid the widget's "Pokračovat do košíku" button). Product page, Classic, 390 px, 28. 11. 2026. */
+.eli :is(.user-action-visible,.navigation-window-visible) .eli-sticky{display:none}
+
 .eli .eli-sticky__name{font-family:var(--eli-serif);font-size:17px;color:var(--eli-forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .eli .eli-sticky__price{font-weight:500;font-size:15px}
 .eli .eli-sticky__btn{min-height:46px;padding:0 28px}
