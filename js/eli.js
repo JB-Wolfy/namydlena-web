@@ -23,7 +23,7 @@
     indexDiscussion: 'Diskuze',
     /* short index labels for the fixed H2 skeleton of product descriptions (start of the H2 text, lowercase) */
     indexShort: [['dva tahy', 'Použití'], ['jak voní', 'Vůně'], ['co je uvnitř', 'Složení'], ['časté otázky', 'FAQ']],
-    buyNote: 'Doprava zdarma při nákupu nad 600 Kč',
+    buyNote: 'Doprava zdarma při nákupu od 600\u00a0Kč', /* Shoptet: free shipping from 600 CZK (>= 600), checked 28. 11. 2026 */
     /* how long a product lasts, next to the unit price; matched on the product name (from Kuba, 17. 11. 2026) */
     lasts: [['deodorant', 'vydrží zhruba 2 měsíce'], ['peeling', 'vydrží 2-3 měsíce'],
       ['balzám', 'vydrží až rok'], ['šampuk', 'vydrží 2-3 měsíce podle délky vlasů'], ['maska', 'vydrží 2-3 měsíce']],

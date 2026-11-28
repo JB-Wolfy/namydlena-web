@@ -26,7 +26,7 @@ Pravý sloupec (`productFrame` + `buyOrder` v `eli.js`), pořadí podle e-commer
 3. Deodoranty: přepínač „Vyber si atmosféru“ = 4 odkazy na sesterské produkty (deo jsou samostatné produkty, ne varianty)
 4. **Cena těsně nad košíkem**, za cenou za jednotku „· vydrží …“ (`T.lasts`, podle názvu produktu, ne u sad)
 5. Množství + Přidat do košíku
-6. Rámeček s ikonou truck-electric „Doprava zdarma při nákupu nad 600 Kč“ (`T.buyNote` - změní-li se limit v Shoptetu, přepsat i tady)
+6. Rámeček s ikonou truck-electric „Doprava zdarma při nákupu od 600 Kč“ (`T.buyNote`, Shoptet: zdarma od 600 Kč včetně - změní-li se limit v Shoptetu, přepsat i tady)
 7. Skladem
 8. Tři pilíře z úvodní stránky (Vlastní receptury / Ručně v Beskydech / Nejsem firma, jsem Eli)
 
