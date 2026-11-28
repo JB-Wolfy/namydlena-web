@@ -39,6 +39,7 @@
     stickyCta: 'Do košíku',
     brandTag: 'autorská kosmetika z Beskyd',
     blogMore: 'Číst dál',
+    blogMin: 2, /* Zápisník on the homepage only with at least this many real articles */
     /* homepage shop ratings (homepageRatings) */
     ratingsUrl: '/hodnoceni-obchodu/',
     ratingsShow: 3,
@@ -187,7 +188,7 @@
     fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var items = Array.prototype.slice.call(doc.querySelectorAll('.news-wrapper .news-item')).slice(0, 3);
-      if (!items.length) return;
+      if (items.length < T.blogMin) return;
       slot.textContent = ''; /* Shoptet's editor pads the empty slot with &nbsp; */
       items.forEach(function (it) {
         var link = it.querySelector('a.title') || it.querySelector('a[href]');
@@ -479,6 +480,7 @@
     var btn = $('.p-detail .add-to-cart-button');
     if (!btn || $('.eli-sticky') || !('IntersectionObserver' in window)) return;
     var bar = el('div', 'eli-sticky');
+    var mobile = window.matchMedia('(max-width:1099px)');
     bar.setAttribute('aria-hidden', 'true');
     var name = $('.p-detail-inner-header .eli-name') || $('.p-detail-inner-header h1');
     var price = $('.p-detail .price-final-holder');
@@ -493,8 +495,10 @@
     bar.appendChild(go);
     document.body.appendChild(bar);
     new IntersectionObserver(function (e) {
-      var past = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
-      bar.classList.toggle('is-on', past);
+      /* phone + tablet: the bar shows whenever the real button is out of view (also before it, so the price
+         is visible on the first screen); desktop (1100+): price and button are in the first screen, bar only after it */
+      var out = !e[0].isIntersecting;
+      bar.classList.toggle('is-on', out && (mobile.matches || e[0].boundingClientRect.top < 0));
     }).observe(btn);
   }
 

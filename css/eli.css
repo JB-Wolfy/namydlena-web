@@ -571,6 +571,13 @@ html.eli{
 .eli #nm-topbar{background:var(--eli-softrose);color:var(--eli-ink);border-bottom:0}
 .eli #nm-topbar .nm-topbar__inner{padding:9px 16px;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.02em}
 @media (min-width:768px){.eli #nm-topbar .nm-topbar__inner{font-size:14px}}
+/* Phones: Classic's header is fixed (.top-navigation-bar, 50 px + 1 px line) and the body padding sits on .overall-wrapper,
+   so the info bar at the top of <body> was hidden under it. Move the bar below the header and drop the wrapper padding.
+   Checked on homepage, product and category, template Classic, 390 px, 28. 11. 2026. */
+@media (max-width:767px){
+  .eli body > #nm-topbar{margin-top:51px}
+  .eli body > #nm-topbar ~ .overall-wrapper{padding-top:0 !important}
+}
 .eli .top-navigation-bar{background:var(--eli-cream);border-top:0;border-bottom:1px solid var(--eli-border);color:var(--eli-muted)}
 .eli .top-navigation-bar a,.eli .top-navigation-bar .top-nav-button{color:var(--eli-muted);font-size:13px;letter-spacing:.02em}
 .eli .top-navigation-bar a:hover,.eli .top-navigation-bar .top-nav-button:hover{color:var(--eli-forest)}
@@ -710,7 +717,7 @@ html.eli{
 /* 6.1 Top part */
 .eli .p-detail{padding-top:8px}
 @media (min-width:768px){.eli .p-detail{padding-top:32px}}
-.eli .p-detail-inner-header h1{margin:0 0 14px;font-family:var(--eli-serif);font-weight:400;font-size:30px;line-height:1.1;color:var(--eli-forest);text-transform:uppercase;letter-spacing:.08em}
+.eli .p-detail-inner-header h1{margin:0 0 14px;font-family:var(--eli-serif);font-weight:400;font-size:32px;line-height:1.15;color:var(--eli-forest);text-transform:none;letter-spacing:0} /* normal case like cards and tiles (decision 11/2026) */
 .eli .p-detail-inner-header h1 .eli-type{margin-top:10px;font-size:16px;letter-spacing:.04em;text-transform:none}
 @media (min-width:768px){.eli .p-detail-inner-header h1{font-size:40px}}
 /* flags + stars under the name in the info column (moved there by js/eli.js); stars always shown */
