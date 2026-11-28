@@ -276,26 +276,36 @@
     }).catch(function (e) { if (window.console) console.warn('[eli] homepageRatings: ' + e.message); });
   }
 
-  /* ---- Info bar (#nm-topbar from the header code) sits at the top of <body>. On phones Classic's header is fixed
-     and .overall-wrapper carries the padding for it, so the bar ended up under the header. Moving it to the start
-     of .overall-wrapper puts it below the header on phones and keeps it on top on desktop. ---- */
+  /* ---- Info bar "Doprava & dárek ZDARMA": always the very first thing on the page, above the header.
+     Desktop: Classic's header is static, the bar simply sits on top.
+     Phones: Classic's header is fixed (.top-navigation-bar at top 0, #header at top 50 px). The bar stays in the flow
+     at the top and the fixed header rides below it: --eli-bar-off = bar height minus scroll, never below 0,
+     so after scrolling the header ends up at the top as before. (The old footer script tried the same, but read
+     Classic's body class "top-menu-trigger-visible" as an open menu and hid the bar; it was removed 28. 11. 2026.) ---- */
+  var barBound = false;
   function infoBar() {
-    var bar = document.getElementById('nm-topbar'), wrap = $('.overall-wrapper');
-    if (!wrap) return;
-    if (!bar) { /* the old footer script may be gone: the layer brings its own bar */
+    var bar = document.getElementById('nm-topbar');
+    if (!bar) {
       bar = el('div');
       bar.id = 'nm-topbar';
       bar.setAttribute('role', 'note');
       bar.setAttribute('aria-label', 'Informace');
       bar.appendChild(el('div', 'nm-topbar__inner')).textContent = T.infoBar;
     }
-    if (bar.parentNode !== wrap || wrap.firstChild !== bar) wrap.insertBefore(bar, wrap.firstChild);
-    /* phones: Classic pads the wrapper more than the fixed header is tall (69 vs 51 px off the homepage);
-       pull the bar up so it sits right under the header */
-    var nav = $('.top-navigation-bar');
-    var gap = nav && getComputedStyle(nav).position === 'fixed'
-      ? parseFloat(getComputedStyle(wrap).paddingTop) - nav.getBoundingClientRect().height : 0;
-    bar.style.setProperty('margin-top', gap > 0 ? -gap + 'px' : '0px', 'important');
+    if (document.body.firstElementChild !== bar) document.body.insertBefore(bar, document.body.firstChild);
+    bar.style.removeProperty('margin-top');
+    var root = document.documentElement, ticking = false;
+    var update = function () {
+      ticking = false;
+      var h = bar.offsetHeight; /* 0 where CSS hides the bar (cart, checkout) */
+      root.style.setProperty('--eli-bar-off', Math.max(0, h - window.pageYOffset) + 'px');
+    };
+    update();
+    if (barBound) return;
+    barBound = true;
+    var ask = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask, { passive: true });
   }
 
   /* ---- Stock state for the coloured dot: in (skladem) / order / out (nedostupné) ---- */
