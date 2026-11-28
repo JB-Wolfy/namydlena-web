@@ -1,5 +1,11 @@
 # Changelog
 
+## Vydání 28 - 28. 11. 2026 - RELEASE `4109000ba78978e105ca66c520fceeb44b219de5`
+- Úklid po odstranění starých skriptů ze Shoptetu: pryč pravidlo skrývající slide-up SmartEmailingu (loader smazán ze Zápatí, archiv `snippets/smartemailing-slideup-archived.html`).
+  Informační lištu vycentruje a omezí šířkou vrstva sama, takže starý `<style>` „NM topbar“ v Záhlaví jde smazat.
+- Spodní lišta produktu na mobilu: první stav hned při načtení (nečeká na IntersectionObserver).
+- Úvodní stránka (obsah Titulní strany): záložní HTML hodnocení = 7 hodnocení a 3 nejnovější; loga médií zůstávají odkazy pro čtečky (bez `role="img"`, popisek „… - článek o nás“).
+
 ## Vydání 27 - 28. 11. 2026 - RELEASE `aa758e1083c91f73bfd67c981f0fb1da12436421`
 - Informační lišta „Doprava & dárek ZDARMA nad 600 Kč“ je vidět i na mobilu (pod pevnou hlavičkou). Starý skript v patičce ji na mobilu schovával
   (třídu Classicu `top-menu-trigger-visible` četl jako otevřené menu). Vrstva ji drží statickou (`infoBar` + CSS `!important`) a umí ji i vytvořit,
