@@ -275,6 +275,15 @@
     }).catch(function (e) { if (window.console) console.warn('[eli] homepageRatings: ' + e.message); });
   }
 
+  /* ---- Info bar (#nm-topbar from the header code) sits at the top of <body>. On phones Classic's header is fixed
+     and .overall-wrapper carries the padding for it, so the bar ended up under the header. Moving it to the start
+     of .overall-wrapper puts it below the header on phones and keeps it on top on desktop. ---- */
+  function infoBar() {
+    var bar = document.getElementById('nm-topbar'), wrap = $('.overall-wrapper');
+    if (!bar || !wrap || bar.parentNode === wrap) return;
+    wrap.insertBefore(bar, wrap.firstChild);
+  }
+
   /* ---- Stock state for the coloured dot: in (skladem) / order / out (nedostupné) ---- */
   function stockState() {
     $$('.availability > span:first-child, .availability-value .availability-label').forEach(function (s) {
@@ -630,7 +639,7 @@
     show(!!location.hash);
   }
 
-  var FEATURES = [badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs];
+  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs];
 
   function run() {
     FEATURES.forEach(function (f) {
