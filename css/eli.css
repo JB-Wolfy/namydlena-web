@@ -500,7 +500,7 @@ html.eli .eli-atlas h4.eli-atlas__name{margin:0;font-family:var(--eli-serif);fon
 /* Christmas gift block (js giftsBlock, homepage, 1. 11.-22. 12.): Shoptet cards from Dárky without flags, voucher row under them.
    Checked 29. 11. 2026, homepage, 390/768/1024/1440 px. */
 .eli .eli-gifts .flags{display:none}
-.eli .eli-gifts__lead{margin:-10px 0 26px;font-size:16px;line-height:1.6;color:var(--eli-ink)}
+.eli .eli-gifts__lead{max-width:640px;margin:-10px 0 26px;font-size:16px;line-height:1.6;color:var(--eli-ink)}
 .eli .eli-voucher{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:32px;padding-top:26px;border-top:1px solid var(--eli-border)}
 .eli .eli-voucher--late{margin-top:0;padding-top:0;border-top:0}
 .eli .eli-voucher__text p{margin:0;font-size:16px;line-height:1.6;color:var(--eli-ink)}
