@@ -25,6 +25,8 @@ Při vývoji používej **commit sha** (jsDelivr ho servíruje hned a napořád)
 
 1. Otestuj náhled na 390 px a 1440 px (mobil má přednost) + celý průchod košíkem, pokud se sahalo na košík.
    Na mobilu vždy otevři i **okno košíku, menu a hledání**, nejen samotné stránky (poučení z vydání 32).
+   Projdi i **768 a 1024 px** a **desktop s produktem v košíku** (cena a najetí myší na košík v hlavičce) - poučení z vydání 33.
+   Po vydání ověř v živém webu (`?eli=off`), že loader opravdu načítá nový sha, než o vydání cokoli tvrdíš.
 2. Zapiš změnu do `CHANGELOG.md` (datum + sha), pushni do `main`.
 3. V loaderu v Shoptetu nastav `RELEASE = '<celé sha commitu>'`. Návrat = vrátit předchozí sha.
    Předtím sha „zahřej“: jsDelivr první minuty po pushi u nového commitu občas vrací chybu.

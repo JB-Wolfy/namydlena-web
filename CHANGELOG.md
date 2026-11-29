@@ -1,5 +1,11 @@
 # Changelog
 
+## Vydání 34 - 29. 11. 2026 - RELEASE `7898e6e977b7728e2ac0e5e1f998de3503d52108`
+- Pokladna, krok Doprava & platba: když je předvybraná doprava s výdejním místem (GLS box, Zásilkovna, Balíkovna) a místo chybí,
+  „Pokračovat“ otevře výběr místa Shoptetu místo červené chyby „Odběrné místo … nebylo vybráno“. Chybějící volba je vidět jako
+  tlačítko „Vybrat výdejní místo“ (`pickupGuard`, `T.pickupChoose`). Po výběru místa jde „Pokračovat“ normálně dál.
+  Ověřeno 390 px (GLS box) a 1440 px (Zásilkovna), průchod do kroku 2. Dopravu, ceny ani objednávku nemění.
+
 ## Vydání 33 - 28. 11. 2026 - RELEASE `29b162e29a1bf858c861f91f3911c004470bd327`
 - Desktop: košík v hlavičce s produkty - odznak počtu kusů byl přes první číslici ceny („119 Kč“ nešlo přečíst). Odznak je teď v rohu tašky,
   cena má vlastní místo (ověřeno 1440 px, i s „12“ a „1 234 Kč“). Mobil beze změny (pravidlo jen od 768 px).
