@@ -25,8 +25,8 @@
     giftsKicker: 'Vánoce',
     giftsTitle: 'Dárky z mé dílny',
     giftsAll: 'Všechny dárky',
-    giftsLead: 'Vyber dárek a já ho zabalím a pošlu nejpozději {d}',
-    giftsLeadNoDate: 'Vyber dárek a já ho zabalím a pošlu.',
+    giftsLead: 'Obdaruj své blízké kouskem kosmetiky z mé dílny, čerstvě vyrobené a voňavé. Poslední balíčky odesílám {d}, ať dorazí pod stromeček včas.',
+    giftsLeadNoDate: 'Obdaruj své blízké kouskem kosmetiky z mé dílny, čerstvě vyrobené a voňavé.',
     voucherTitle: 'Nevíš, co vybrat?',
     voucherText: 'Dárkový poukaz od 500\u00a0Kč ti pošlu e-mailem do jednoho pracovního dne.',
     /* after the last dispatch day: only the voucher */
