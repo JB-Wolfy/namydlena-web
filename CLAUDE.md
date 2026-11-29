@@ -111,3 +111,7 @@ Otevřené od Kuby: deodoranty „Skladem“ vs. text o předobjednávce.
 Vánoce (každý rok samo, od vydání 36): blok „Dárky z mé dílny“ na úvodu 1. 11.-22. 12. + řádek v liště.
 **Každý rok v říjnu doplň do `T.xmasLast` v eli.js den posledního odeslání od Kuby** (2026 = 16. 12.). Bez něj web datum neukáže.
 Co je v bloku, řídí kategorie Dárky v Shoptetu (viditelné + skladem), ne kód.
+Sezónní blok (rozhodnuto 29. 11.): jen příležitosti k nákupu - **Velikonoce, Den matek, Vánoce** (případně Valentýn s párovým produktem),
+ne Léto/Podzim. Podmínka: příležitost + min. 3 produkty skladem + důvod teď. Mimo sezónu slot prázdný.
+`giftsBlock` přestavět na obecný (nastavení na sezónu: od-do, nadpis, věta, kategorie, termín; obsah = skrytá kategorie v Shoptetu)
+**až budou vyfocené šumivky ve tvaru vejce**, nejpozději měsíc před Velikonocemi. Den matek: produkt „Pro maminku“ je teď jen pro pokladnu.
