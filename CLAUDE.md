@@ -97,7 +97,8 @@ produktová stránka (krátký popis nahoře, cena u košíku + výdrž, rámeč
 viditelné, přepínač vůní deo), výpis kategorie, košík na mobilu. Rozhodnutí a poučení k produktové stránce: `HANDOFF.md`.
 
 Další na řadě:
-0. Popisy ostatních produktů do kostry s H2 (pak mají rejstřík).
+0. Popisy ostatních produktů do kostry s H2 (pak mají rejstřík). Pořadí na produkt (Kuba, 29. 11.): nová etiketa → nová fotka
+   → nový popis ve stylu deo → zápis do Atlasu surovin. Nesourodé fotky v kartách se řeší přefocením, ne ořezem v CSS.
 1. Košík: odpočet do dopravy zdarma (600 Kč) ve stylu webu, upsell, hláška k dárku.
 2. Atlas `/atlas-surovin/` je live; nový výrobek / surovina / rozcestník podle **`docs/ATLAS.md`**. Další kapitoly s INCI. Kvíz B.U.B.L.I.N.A., Worker.
 
