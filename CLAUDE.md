@@ -108,4 +108,6 @@ Po každém vydání tam přepni stav a zapiš vydání. Seznam se sem nekopíru
 Admin kódy od 28. 11.: Záhlaví = jen loader vrstvy + Clarity, Zápatí prázdné (lištu dopravy řídí `infoBar` v eli.js).
 
 Otevřené od Kuby: deodoranty „Skladem“ vs. text o předobjednávce.
-Vánoce: poslední odeslání 16. 12. (Kuba, 29. 11.) - v liště od vydání 35, po 16. 12. zmizí sama.
+Vánoce (každý rok samo, od vydání 36): blok „Dárky z mé dílny“ na úvodu 1. 11.-22. 12. + řádek v liště.
+**Každý rok v říjnu doplň do `T.xmasLast` v eli.js den posledního odeslání od Kuby** (2026 = 16. 12.). Bez něj web datum neukáže.
+Co je v bloku, řídí kategorie Dárky v Shoptetu (viditelné + skladem), ne kód.

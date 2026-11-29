@@ -1,5 +1,13 @@
 # Changelog
 
+## Vydání 36 - 29. 11. 2026 - RELEASE `657c88aa493be44b456dcc83ae0ca53374ba30fc`
+- Úvodní stránka: sezónní blok „Dárky z mé dílny“ před „Kde začít“ (`giftsBlock`, staví ho vrstva, v adminu nic).
+  Karty = Shoptet karty z kategorie Dárky (načtené živě, bez poukazu a bez všeho, co není „Skladem“, max 4, bez odznaků),
+  pod nimi řádek s Dárkovým poukazem. Každý rok 1. 11.-22. 12.; po dni posledního odeslání jen poukaz („Balíček už nestihnu poslat. Poukaz ano.“).
+- Vánoční řádek v liště je teď roční: datum z `T.xmasLast[rok]`; rok bez data = žádné datum v liště ani v bloku.
+- `homepagePicks` bere jen produktový blok, který nesedí v jiném slotu (aby si nevzal karty dárků).
+- Ověřeno 390/768/1024/1440 px, přidání do košíku z bloku (AJAX, bez přesměrování), simulace 16. 12., 18. 12., 23. 12., 31. 10. a roku bez data.
+
 ## Vydání 35 - 29. 11. 2026 - RELEASE `4af729e2449802a678edb0a5ee47b8e988110c31`
 - Informační lišta: nad dopravou zdarma „Na Vánoce odesíláme naposledy 16. 12.“ s ikonou Lucide gift (`T.xmas`).
   Do 16. 12. včetně (datum v prohlížeči, `T.xmasUntil`), pak zmizí sama a zůstane jen doprava. Mobil 2 řádky, od 768 px jeden.
