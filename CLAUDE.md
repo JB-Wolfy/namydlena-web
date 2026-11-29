@@ -101,16 +101,9 @@ Další na řadě:
 1. Košík: odpočet do dopravy zdarma (600 Kč) ve stylu webu, upsell, hláška k dárku.
 2. Atlas `/atlas-surovin/` je live; nový výrobek / surovina / rozcestník podle **`docs/ATLAS.md`**. Další kapitoly s INCI. Kvíz B.U.B.L.I.N.A., Worker.
 
-Z auditu 28. 11. (seřazeno podle dopadu na prodej):
-- **Kategorie:** Shoptetí blok „Nejprodávanější“ nad výpisem je duplicita (chybí fotka, staré názvy), produkty začínají až kolem 800 px.
-  Skrýt v CSS, výpis hned pod chipy podkategorií.
-- **Hero úvodní stránky:** jeden řádek s hvězdičkami (5,0 · počet hodnocení, čte se z hodnocení) pod CTA. Teď je hodnocení až skoro dole.
-- **Odznaky:** „TIP“ mají 3 ze 4 produktů, tím ztrácí význam. Pravidlo: max. jeden odznak na kartu, TIP jen u jednoho produktu
-  v kategorii, jinak nic. Příznaky nastavuje Kuba v adminu, CSS jen pojistka (zobrazit max. jeden).
-- **Prázdné stavy:** „Buďte první, kdo napíše…“ vyká, zbytek webu tyká. Prázdná Diskuze u produktu je šum - schovat, když je prázdná,
-  a místo ní odkaz „Zeptej se Eli“. Pozor: hodnocení a diskuze jsou teď „vždy viditelné“ (HANDOFF), změnit vědomě.
-- **Fotky produktů:** míchá se staré 1:1 na bílém a nové 4:5 na kameni. Řeší relabel (fotky = Kuba), CSS nesjednocovat ořezem.
-- **Drobnost:** přepínač atmosfér na desktopu se láme 3+1, má být 2×2.
+UI/UX audit 28.-29. 11. (33 bodů, priorita, stav, kdo) žije v tabulce **Web audit - UI/UX backlog**:
+https://claude.ai/artifact/JbzAHxYiwTAMoM2SehQjwF (Claude Sheets, čte a píše se přes Claude Docs konektor).
+Po každém vydání tam přepni stav a zapiš vydání. Seznam se sem nekopíruje, aby nebyly dva zdroje.
 
 Admin kódy od 28. 11.: Záhlaví = jen loader vrstvy + Clarity, Zápatí prázdné (lištu dopravy řídí `infoBar` v eli.js).
 
