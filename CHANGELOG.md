@@ -1,5 +1,9 @@
 # Changelog
 
+## Vydání 37 - 29. 11. 2026 - RELEASE `ab20e24545e5670cefd3763a4f6009939b6c611d`
+- Vánoční blok: úvodní věta jako výzva „Vyber dárek a já ho zabalím a pošlu nejpozději 16. 12.“ místo suchého termínu (Kuba).
+  Rok bez data: „Vyber dárek a já ho zabalím a pošlu.“ Lišta beze změny. Ověřeno 390/768/1024/1440 px (text, bez přetečení).
+
 ## Vydání 36 - 29. 11. 2026 - RELEASE `657c88aa493be44b456dcc83ae0ca53374ba30fc`
 - Úvodní stránka: sezónní blok „Dárky z mé dílny“ před „Kde začít“ (`giftsBlock`, staví ho vrstva, v adminu nic).
   Karty = Shoptet karty z kategorie Dárky (načtené živě, bez poukazu a bez všeho, co není „Skladem“, max 4, bez odznaků),
