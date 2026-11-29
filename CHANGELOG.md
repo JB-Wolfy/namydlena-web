@@ -1,5 +1,10 @@
 # Changelog
 
+## Vydání 35 - 29. 11. 2026 - RELEASE `4af729e2449802a678edb0a5ee47b8e988110c31`
+- Informační lišta: nad dopravou zdarma „Na Vánoce odesíláme naposledy 16. 12.“ s ikonou Lucide gift (`T.xmas`).
+  Do 16. 12. včetně (datum v prohlížeči, `T.xmasUntil`), pak zmizí sama a zůstane jen doprava. Mobil 2 řádky, od 768 px jeden.
+  Ověřeno 390 (scroll, menu, hledání, košík), 768, 1024, 1440 px. Košík a pokladna lištu nemají (jako dřív).
+
 ## Vydání 34 - 29. 11. 2026 - RELEASE `7898e6e977b7728e2ac0e5e1f998de3503d52108`
 - Pokladna, krok Doprava & platba: když je předvybraná doprava s výdejním místem (GLS box, Zásilkovna, Balíkovna) a místo chybí,
   „Pokračovat“ otevře výběr místa Shoptetu místo červené chyby „Odběrné místo … nebylo vybráno“. Chybějící volba je vidět jako

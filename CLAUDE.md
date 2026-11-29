@@ -107,5 +107,5 @@ Po každém vydání tam přepni stav a zapiš vydání. Seznam se sem nekopíru
 
 Admin kódy od 28. 11.: Záhlaví = jen loader vrstvy + Clarity, Zápatí prázdné (lištu dopravy řídí `infoBar` v eli.js).
 
-Otevřené od Kuby: deodoranty „Skladem“ vs. text o předobjednávce;
-datum poslední objednávky do Vánoc (informační lišta).
+Otevřené od Kuby: deodoranty „Skladem“ vs. text o předobjednávce.
+Vánoce: poslední odeslání 16. 12. (Kuba, 29. 11.) - v liště od vydání 35, po 16. 12. zmizí sama.
