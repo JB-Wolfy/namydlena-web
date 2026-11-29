@@ -1,5 +1,9 @@
 # Changelog
 
+## Vydání 39 - 29. 11. 2026 - RELEASE `d1b33883b6fba920d5a5469331e642c626f472d6`
+- Úvod: pod pilíři byla dvojitá linka (spodní okraj pilířů + horní okraj vánočního bloku), tlustší a tmavší než linka nad nimi.
+  Vánoční blok už horní linku nemá. Ověřeno 390/768/1024/1440 px: nad i pod pilíři jedna 1px linka `--eli-border` přes celou šířku.
+
 ## Vydání 38 - 29. 11. 2026 - RELEASE `f24c7dd4d377f8ebd0f88d962b24d1b581cbe221`
 - Hodnocení na úvodu: jen recenze zákazníků. Odpověď Eli (Shoptet `.admin-response`, `gridRatingReaction`) se brala jako další recenze.
 - Karty produktů (úvod, kategorie): tlačítka jedné řady na stejné výšce (cena + tlačítko dole v kartě).
