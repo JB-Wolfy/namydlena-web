@@ -775,7 +775,7 @@
     if (!anchor || document.getElementById('eli-gifts') || giftsBusy) return;
     var x = xmas();
     if (!x.season) return;
-    var sec = el('section', 'eli-sec eli-sec--rule eli-gifts');
+    var sec = el('section', 'eli-sec eli-gifts'); /* no rule: the pillars above already end with one (double line fixed 29. 11.) */
     sec.id = 'eli-gifts';
     var lead = '<p class="eli-gifts__lead">' + (x.deadline ? T.giftsLead.replace('{d}', x.deadlineText) : T.giftsLeadNoDate) + '</p>';
     var head = x.late ? '' :
