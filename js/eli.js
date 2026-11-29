@@ -25,7 +25,8 @@
     giftsKicker: 'Vánoce',
     giftsTitle: 'Dárky z mé dílny',
     giftsAll: 'Všechny dárky',
-    giftsLead: 'Na Vánoce odesílám naposledy {d}',
+    giftsLead: 'Vyber dárek a já ho zabalím a pošlu nejpozději {d}',
+    giftsLeadNoDate: 'Vyber dárek a já ho zabalím a pošlu.',
     voucherTitle: 'Nevíš, co vybrat?',
     voucherText: 'Dárkový poukaz od 500\u00a0Kč ti pošlu e-mailem do jednoho pracovního dne.',
     /* after the last dispatch day: only the voucher */
@@ -763,7 +764,7 @@
     if (!x.season) return;
     var sec = el('section', 'eli-sec eli-sec--rule eli-gifts');
     sec.id = 'eli-gifts';
-    var lead = x.deadline && !x.late ? '<p class="eli-gifts__lead">' + T.giftsLead.replace('{d}', x.deadlineText) + '</p>' : '';
+    var lead = '<p class="eli-gifts__lead">' + (x.deadline ? T.giftsLead.replace('{d}', x.deadlineText) : T.giftsLeadNoDate) + '</p>';
     var head = x.late ? '' :
       '<div class="eli-head"><div class="eli-head__main"><p class="eli-kicker">' + T.giftsKicker + '</p>' +
       '<h2 class="eli-h2">' + T.giftsTitle + '</h2></div><a class="eli-link" href="' + T.giftsUrl + '">' + T.giftsAll + '</a></div>' + lead;
