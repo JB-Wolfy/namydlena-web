@@ -1,5 +1,11 @@
 # Changelog
 
+## Vydání 38 - 29. 11. 2026 - RELEASE `f24c7dd4d377f8ebd0f88d962b24d1b581cbe221`
+- Hodnocení na úvodu: jen recenze zákazníků. Odpověď Eli (Shoptet `.admin-response`, `gridRatingReaction`) se brala jako další recenze.
+- Karty produktů (úvod, kategorie): tlačítka jedné řady na stejné výšce (cena + tlačítko dole v kartě).
+- Měrná cena „/ 1 ks“ a „/ 1 balení“ (sady, balíčky) skrytá na kartách i v detailu (`unitPriceTidy`); „/ 1 g“ zůstává.
+- Ověřeno 390/768/1024/1440 px (úvod, Denní péče, detail sady a deo), hover košíku, mobilní menu.
+
 ## Vydání 37 - 29. 11. 2026 - RELEASE `4cb6ec024f7ff875afb01af437d1ae19d5d9ec7f`
 - Vánoční blok: úvodní věta podle Kuby: „Obdaruj své blízké kouskem kosmetiky z mé dílny, čerstvě vyrobené a voňavé.
   Poslední balíčky odesílám 16. 12., ať dorazí pod stromeček včas.“ (tykání; rok bez data jen první věta). Odstavec max. 640 px.
