@@ -45,6 +45,8 @@
     ratingsUrl: '/hodnoceni-obchodu/',
     ratingsShow: 3,
     ratingsCount: 'hodnocení obchodu',
+    /* checkout step 1: shipping with a pickup point (pickupGuard) */
+    pickupChoose: 'Vybrat výdejní místo',
     /* links from the top bar that join the main menu (the rest stays in the footer) */
     menuExtra: [
       { href: '/muj-pribeh/', label: 'Můj příběh' },
@@ -671,7 +673,44 @@
     show(!!location.hash);
   }
 
-  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs];
+  /* Checkout step 1 (/objednavka/krok-1/): a shipping method that needs a pickup point (GLS box,
+     Zásilkovna, ...) can be preselected without a point. Shoptet then answers "Pokračovat" with a red
+     error bar. Instead: the missing choice is shown as a button, and "Pokračovat" opens Shoptet's own
+     picker (the same link a customer would click). Reads the form only, never changes shipping or prices.
+     Checked 29. 11. 2026 on krok-1, Classic, GLS box preselected (shippingMethodBranch[id] empty). */
+  function pickupGuard() {
+    var form = $('#order-form');
+    if (!form || !$('.new-widget-choose', form)) return;
+    var missing = function () {
+      var r = $('input[name="shippingId"]:checked', form);
+      var wrap = r && r.closest('.radio-wrapper');
+      var branch = wrap && $('input[name^="shippingMethodBranch"]', wrap);
+      var link = wrap && $('.new-widget-choose a', wrap);
+      return (branch && link && !branch.value) ? link : null;
+    };
+    var mark = function () {
+      var link = missing();
+      $$('.radio-wrapper', form).forEach(function (w) { w.classList.toggle('eli-pickup-missing', !!link && w.contains(link)); });
+      if (link && /zvolte/i.test(link.textContent)) link.textContent = T.pickupChoose;
+    };
+    mark();
+    if (document.documentElement.dataset.eliPickup) return;
+    document.documentElement.dataset.eliPickup = '1';
+    var guard = function (e) {
+      var isNext = e.type === 'submit' ? e.target.id === 'order-form' : !!(e.target.closest && e.target.closest('#orderFormButton'));
+      if (!isNext) return;
+      var link = missing();
+      if (!link) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      link.click();
+    };
+    document.addEventListener('click', guard, true);
+    document.addEventListener('submit', guard, true);
+    document.addEventListener('change', function (e) { if (e.target.name === 'shippingId') setTimeout(mark, 0); }, true);
+    document.addEventListener('close', function () { setTimeout(mark, 300); }, true); /* picker <dialog> closed */
+  }
+
+  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs, pickupGuard];
 
   function run() {
     FEATURES.forEach(function (f) {
