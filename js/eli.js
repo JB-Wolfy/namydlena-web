@@ -267,8 +267,12 @@
     fetch(T.ratingsUrl, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
       if (!html) return;
       var doc = new DOMParser().parseFromString(html, 'text/html');
-      var votes = Array.prototype.slice.call(doc.querySelectorAll('.ratingsList .vote-wrap')).map(function (v) {
-        var text = $('.vote-content', v), name = $('[data-testid="textRatingAuthor"]', v);
+      /* customer ratings only: Eli's replies sit inside the rating as .admin-response > .vote-wrap
+         (data-testid gridRatingReaction) and must never show as a review of their own (fixed 29. 11. 2026) */
+      var votes = Array.prototype.slice.call(doc.querySelectorAll('.ratingsList .vote-wrap')).filter(function (v) {
+        return !v.closest('.admin-response') && v.getAttribute('data-testid') !== 'gridRatingReaction';
+      }).map(function (v) {
+        var text = $('[data-testid="textRating"]', v) || $(':scope > .vote-content', v), name = $('[data-testid="textRatingAuthor"]', v);
         var date = ($('.vote-header', v) || v).textContent.match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
         if (!text || !text.textContent.trim()) return null;
         var parts = name ? name.textContent.trim().split(/\s+/) : [];
