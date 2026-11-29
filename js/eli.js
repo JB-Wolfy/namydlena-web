@@ -789,7 +789,16 @@
       var slot = $('[data-eli-slot="gifts"]', sec);
       if (!cards.length) { if (slot) slot.remove(); return; }
       var grid = el('div', list.className);
-      cards.forEach(function (c) { grid.appendChild(document.importNode(c, true)); });
+      cards.forEach(function (c) {
+        var card = document.importNode(c, true);
+        /* the fetched page lazy-loads all but the first cards (placeholder src + data-src); load them here */
+        $$('img[data-src]', card).forEach(function (i) {
+          if (i.getAttribute('src') !== i.getAttribute('data-src')) i.setAttribute('src', i.getAttribute('data-src'));
+          if (i.getAttribute('data-srcset')) i.setAttribute('srcset', i.getAttribute('data-srcset'));
+          i.setAttribute('loading', 'lazy');
+        });
+        grid.appendChild(card);
+      });
       slot.appendChild(grid);
       splitNames(); stockState();
     }).catch(function (e) { if (window.console) console.warn('[eli] giftsBlock: ' + e.message); })
