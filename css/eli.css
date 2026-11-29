@@ -737,6 +737,11 @@ html.eli{
 .eli .products-block .p-tools a.btn::before{-webkit-mask-image:url(../img/icons/lucide/arrow-right.svg);mask-image:url(../img/icons/lucide/arrow-right.svg);order:2}
 .eli .products-block .p-tools .btn:not(.btn-icon):hover{background-color:var(--eli-forest);border-color:var(--eli-forest);color:var(--eli-cream)}
 .eli .products-block .p-desc{display:none}
+/* buttons of one row on one line: the text part grows, price + button sit at the bottom of the card
+   (cards with a unit price or a 2-line name were taller and pushed their button down; homepage + category, 29. 11. 2026) */
+.eli .products-block .p{flex-direction:column}
+.eli .products-block .p-in{display:flex;flex-direction:column;flex:1 1 auto}
+.eli .products-block .p-bottom{margin-top:auto}
 .eli .flag{padding:5px 12px;border:1px solid var(--eli-forest);border-radius:999px;background-color:var(--eli-cream) !important;color:var(--eli-forest) !important;font-family:var(--eli-sans);font-size:13px;font-weight:500;line-height:1.2;letter-spacing:.08em;text-transform:uppercase}
 /* no discounts on the web (Web Plan section 1): discount flag (the newsletter slide-up loader was removed from the footer 28. 11. 2026) */
 .eli .flag.flag-discount{display:none !important}

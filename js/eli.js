@@ -348,6 +348,15 @@
     if ('ResizeObserver' in window) new ResizeObserver(ask).observe(bar);
   }
 
+  /* ---- Unit price "113 Kč / 1 ks" says nothing for sets and gift boxes: hide unit prices per 1 piece/box ---- */
+  function unitPriceTidy() {
+    $$('.price-measure').forEach(function (m) {
+      if (m.dataset.eliUnit) return;
+      m.dataset.eliUnit = '1';
+      if (/\/\s*1\s*(ks|kus|bal)/i.test(m.textContent)) m.style.display = 'none';
+    });
+  }
+
   /* ---- Stock state for the coloured dot: in (skladem) / order / out (nedostupné) ---- */
   function stockState() {
     $$('.availability > span:first-child, .availability-value .availability-label').forEach(function (s) {
@@ -805,12 +814,12 @@
         grid.appendChild(card);
       });
       slot.appendChild(grid);
-      splitNames(); stockState();
+      splitNames(); stockState(); unitPriceTidy();
     }).catch(function (e) { if (window.console) console.warn('[eli] giftsBlock: ' + e.message); })
       .then(function () { giftsBusy = false; });
   }
 
-  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, giftsBlock, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs, pickupGuard];
+  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, giftsBlock, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, unitPriceTidy, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs, pickupGuard];
 
   function run() {
     FEATURES.forEach(function (f) {
