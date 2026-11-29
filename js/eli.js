@@ -15,9 +15,24 @@
 
   var T = {
     infoBar: 'Doprava ZDARMA při nákupu od 600\u00a0Kč', /* icon truck-electric comes from CSS */
-    /* Christmas line in the info bar, shown through xmasUntil (local date, inclusive); last dispatch from Kuba, 29. 11. 2026 */
-    xmas: 'Na Vánoce odesíláme naposledy 16.\u00a012.',
-    xmasUntil: '2026-12-16',
+    /* Christmas season, every year: the homepage gift block (giftsBlock) from 1. 11. to 22. 12.;
+       the info bar line and the gift cards only while the year's last dispatch date is known and not past.
+       EACH YEAR: add the year's last dispatch day (from Kuba) to xmasLast. A year that is missing shows no date
+       anywhere (never last year's), the block then runs with cards + voucher and no date sentence. */
+    xmasLast: { 2026: '12-16' },        /* 2026: from Kuba, 29. 11. 2026 */
+    xmasFrom: '11-01', xmasTo: '12-22',  /* block window, inclusive (23. 12. a voucher would arrive after Christmas) */
+    xmasBar: 'Na Vánoce odesíláme naposledy {d}',
+    giftsKicker: 'Vánoce',
+    giftsTitle: 'Dárky z mé dílny',
+    giftsAll: 'Všechny dárky',
+    giftsLead: 'Na Vánoce odesílám naposledy {d}',
+    voucherTitle: 'Nevíš, co vybrat?',
+    voucherText: 'Dárkový poukaz od 500\u00a0Kč ti pošlu e-mailem do jednoho pracovního dne.',
+    /* after the last dispatch day: only the voucher */
+    lateTitle: 'Balíček už nestihnu poslat. Poukaz ano.',
+    lateText: 'Přijde ti e-mailem do jednoho pracovního dne, vytiskneš ho a dáš pod stromeček.',
+    voucherCta: 'Dárkový poukaz',
+    giftsUrl: '/darky/', voucherUrl: '/darkovy-poukaz/', giftsMax: 4,
     igTitle: 'Namydlená Eli na Instagramu',
     igFollow: 'Sledovat @namydlenaeli',
     account: 'Můj účet',
@@ -118,7 +133,9 @@
     var slot = $('[data-eli-slot="picks"]');
     if (!slot) return;
     var section = slot.closest('[data-eli-section="picks"]');
-    var block = $('.in-index .products-block, .in-index .homepage-products-1, .in-index .products');
+    var blocks = $$('.in-index .products-block, .in-index .homepage-products-1, .in-index .products');
+    var block = blocks.filter(function (b) { return slot.contains(b); })[0] ||
+      blocks.filter(function (b) { return !b.closest('[data-eli-slot]'); })[0];
     if (!block || slot.contains(block)) {
       if (section && !slot.children.length) section.style.display = 'none';
       return;
@@ -298,9 +315,9 @@
       bar.appendChild(el('div', 'nm-topbar__inner'));
     }
     var inner = $('.nm-topbar__inner', bar);
-    var d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var x = xmas();
     var lines = [['ship', T.infoBar]];
-    if (T.xmas && today <= T.xmasUntil) lines.unshift(['xmas', T.xmas]);
+    if (x.deadline && !x.late && x.md >= T.xmasFrom) lines.unshift(['xmas', T.xmasBar.replace('{d}', x.deadlineText)]);
     var key = lines.map(function (l) { return l[1]; }).join('|');
     if (inner && inner.dataset.eliBar !== key) {
       inner.textContent = '';
@@ -721,7 +738,65 @@
     document.addEventListener('close', function () { setTimeout(mark, 300); }, true); /* picker <dialog> closed */
   }
 
-  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs, pickupGuard];
+  /* ---- Christmas season (T.xmas*): one place for the dates, local time of the visitor's browser ---- */
+  function xmas() {
+    var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var last = T.xmasLast[d.getFullYear()] || null;
+    return {
+      md: md,
+      season: md >= T.xmasFrom && md <= T.xmasTo,
+      deadline: last,
+      deadlineText: last ? (+last.slice(3)) + '. ' + (+last.slice(0, 2)) + '.' : '',
+      late: !!last && md > last
+    };
+  }
+
+  /* Homepage gift block "Dárky z mé dílny" (Christmas season only, see xmas()). Built by the layer before
+     "Kde začít", nothing to paste in the admin. Cards are Shoptet's own from the Dárky category (fetched),
+     minus the voucher and anything not "Skladem", max T.giftsMax, flags hidden in CSS. After the last
+     dispatch day only the voucher stays. Checked 29. 11. 2026, homepage, 390/768/1024/1440 px. */
+  var giftsBusy = false;
+  function giftsBlock() {
+    var anchor = document.getElementById('kategorie');
+    if (!anchor || document.getElementById('eli-gifts') || giftsBusy) return;
+    var x = xmas();
+    if (!x.season) return;
+    var sec = el('section', 'eli-sec eli-sec--rule eli-gifts');
+    sec.id = 'eli-gifts';
+    var lead = x.deadline && !x.late ? '<p class="eli-gifts__lead">' + T.giftsLead.replace('{d}', x.deadlineText) + '</p>' : '';
+    var head = x.late ? '' :
+      '<div class="eli-head"><div class="eli-head__main"><p class="eli-kicker">' + T.giftsKicker + '</p>' +
+      '<h2 class="eli-h2">' + T.giftsTitle + '</h2></div><a class="eli-link" href="' + T.giftsUrl + '">' + T.giftsAll + '</a></div>' + lead;
+    sec.innerHTML = '<div class="eli-wrap">' + head + (x.late ? '' : '<div data-eli-slot="gifts"></div>') +
+      '<div class="eli-voucher' + (x.late ? ' eli-voucher--late' : '') + '"><div class="eli-voucher__text">' +
+      (x.late ? '<p class="eli-kicker">' + T.giftsKicker + '</p>' : '') +
+      '<p class="eli-voucher__title">' + (x.late ? T.lateTitle : T.voucherTitle) + '</p>' +
+      '<p>' + (x.late ? T.lateText : T.voucherText) + '</p></div>' +
+      '<a class="eli-btn" href="' + T.voucherUrl + '">' + T.voucherCta + '</a></div></div>';
+    anchor.parentNode.insertBefore(sec, anchor);
+    if (x.late || !window.fetch || !window.DOMParser) return;
+    giftsBusy = true;
+    fetch(T.giftsUrl, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var lists = doc.querySelectorAll('#content .products');
+      var list = lists[lists.length - 1]; /* the category listing; the "Nejprodávanější" box comes first */
+      if (!list) return;
+      var cards = Array.prototype.slice.call(list.querySelectorAll('.product')).filter(function (c) {
+        var a = c.querySelector('a[href]'), av = c.querySelector('.availability');
+        var href = a ? a.getAttribute('href') : '';
+        return href.indexOf(T.voucherUrl) === -1 && av && /^\s*skladem/i.test(av.textContent);
+      }).slice(0, T.giftsMax);
+      var slot = $('[data-eli-slot="gifts"]', sec);
+      if (!cards.length) { if (slot) slot.remove(); return; }
+      var grid = el('div', list.className);
+      cards.forEach(function (c) { grid.appendChild(document.importNode(c, true)); });
+      slot.appendChild(grid);
+      splitNames(); stockState();
+    }).catch(function (e) { if (window.console) console.warn('[eli] giftsBlock: ' + e.message); })
+      .then(function () { giftsBusy = false; });
+  }
+
+  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, giftsBlock, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs, pickupGuard];
 
   function run() {
     FEATURES.forEach(function (f) {
