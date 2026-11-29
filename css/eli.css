@@ -570,8 +570,15 @@ html.eli{
 /* 5.3 Info bar (the shop's own #nm-topbar from the header code) and the contact bar */
 .eli #nm-topbar{background:var(--eli-softrose);color:var(--eli-ink);border-bottom:0}
 .eli #nm-topbar .nm-topbar__inner{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1200px;margin:0 auto;padding:9px 16px;text-align:center;font-size:13px;font-weight:400;line-height:1.4;letter-spacing:.02em}
-.eli #nm-topbar .nm-topbar__inner::before{content:"";flex:0 0 auto;width:18px;height:18px;background-color:currentColor;-webkit-mask:url(../img/icons/lucide/truck-electric.svg) center/contain no-repeat;mask:url(../img/icons/lucide/truck-electric.svg) center/contain no-repeat}
-@media (min-width:768px){.eli #nm-topbar .nm-topbar__inner{font-size:14px}}
+/* one item per message, each with its own Lucide icon (truck-electric, gift); phones stack them, from 768 px one line (checked 390/768/1440, 29. 11. 2026) */
+.eli #nm-topbar .nm-topbar__inner{flex-direction:column;gap:2px}
+.eli #nm-topbar .nm-topbar__item{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.eli #nm-topbar .nm-topbar__item::before{content:"";flex:0 0 auto;width:18px;height:18px;background-color:currentColor;-webkit-mask:var(--eli-bar-icon) center/contain no-repeat;mask:var(--eli-bar-icon) center/contain no-repeat}
+.eli #nm-topbar .nm-topbar__item--ship{--eli-bar-icon:url(../img/icons/lucide/truck-electric.svg)}
+.eli #nm-topbar .nm-topbar__item--xmas{--eli-bar-icon:url(../img/icons/lucide/gift.svg);font-weight:500}
+@media (min-width:768px){
+  .eli #nm-topbar .nm-topbar__inner{flex-direction:row;gap:28px;font-size:14px}
+}
 /* The old footer script (pre-redesign) hides the bar on phones (it reads Classic's body class "top-menu-trigger-visible"
    as an open menu) and switches it to position:fixed. The layer keeps the bar static and visible; js infoBar() puts it first in <body>
    and moves the fixed phone header below it. Checked 390 / 1440 px, Classic, 28. 11. 2026. */

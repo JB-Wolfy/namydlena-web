@@ -15,6 +15,9 @@
 
   var T = {
     infoBar: 'Doprava ZDARMA při nákupu od 600\u00a0Kč', /* icon truck-electric comes from CSS */
+    /* Christmas line in the info bar, shown through xmasUntil (local date, inclusive); last dispatch from Kuba, 29. 11. 2026 */
+    xmas: 'Na Vánoce odesíláme naposledy 16.\u00a012.',
+    xmasUntil: '2026-12-16',
     igTitle: 'Namydlená Eli na Instagramu',
     igFollow: 'Sledovat @namydlenaeli',
     account: 'Můj účet',
@@ -295,7 +298,15 @@
       bar.appendChild(el('div', 'nm-topbar__inner'));
     }
     var inner = $('.nm-topbar__inner', bar);
-    if (inner && inner.textContent !== T.infoBar) inner.textContent = T.infoBar;
+    var d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var lines = [['ship', T.infoBar]];
+    if (T.xmas && today <= T.xmasUntil) lines.unshift(['xmas', T.xmas]);
+    var key = lines.map(function (l) { return l[1]; }).join('|');
+    if (inner && inner.dataset.eliBar !== key) {
+      inner.textContent = '';
+      lines.forEach(function (l) { inner.appendChild(el('span', 'nm-topbar__item nm-topbar__item--' + l[0], l[1])); });
+      inner.dataset.eliBar = key;
+    }
     if (document.body.firstElementChild !== bar) document.body.insertBefore(bar, document.body.firstChild);
     bar.style.removeProperty('margin-top');
     var root = document.documentElement, ticking = false;
