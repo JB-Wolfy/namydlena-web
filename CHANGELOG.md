@@ -1,5 +1,15 @@
 # Changelog
 
+## Vydání 40 - 1. 12. 2026 - RELEASE `2e3ae9599972a18163db6aeda801b962f9fb7cdf`
+- Tablet 768-1199 px (audit body 3, 4, 5):
+  - Hlavička v jedné řadě: logo, hledání (dřív 140 px, teď až 440 px), účet a košík. Dřív ikony spadly pod logo.
+  - Menu: užší mezery, 13 px. 992+ se vejde všech 8 položek; 768-991 se schová „Prodejní místa“ (je v patičce), zbytek se vejde.
+  - Produkt ve dvou sloupcích (fotka | nákupní sloupec) od 768 px, dřív cena až pod 1100 px vysokou fotkou.
+- Okno košíku: úprava z mobilu platí na všech šířkách. Od 768 px popover pod ikonou: poznámka o dopravě a tlačítko
+  v toku (dřív text přes množství), linka místo stínu; 768-991 px popover místo celostránkového panelu na najetí myší.
+- Ověřeno 390 (produkt, menu, hledání, košík), 768/900/1024/1199/1440 px (úvod, Denní péče, deo, košík s 1 a 2 položkami,
+  hover košíku, cena v hlavičce), bez přetečení. Mobil beze změny (pravidla < 768 px stejná).
+
 ## Vydání 39 - 29. 11. 2026 - RELEASE `d1b33883b6fba920d5a5469331e642c626f472d6`
 - Úvod: pod pilíři byla dvojitá linka (spodní okraj pilířů + horní okraj vánočního bloku), tlustší a tmavší než linka nad nimi.
   Vánoční blok už horní linku nemá. Ověřeno 390/768/1024/1440 px: nad i pod pilíři jedna 1px linka `--eli-border` přes celou šířku.
