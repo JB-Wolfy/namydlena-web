@@ -1,5 +1,11 @@
 # Changelog
 
+## Vydání 41 - 1. 12. 2026 - RELEASE `0b576a6ef06c957ec3b518434c5cde2bb4acefc1`
+- Kontrola po v40 (živě 2e3ae95, ověřeno): 8 stránek (úvod, Denní péče, Dárky, deo, Atlas, Můj příběh, hledání, košík)
+  × 390/768/1024/1440 px + krok-1 pokladny, přidání do košíku z dvousloupcového produktu, popover. Bez přetečení, bloky vrstvy na místě.
+- Oprava staršího nálezu: rejstřík kapitol na 768-991 px s menší mezerou (20 px). Na 768 px se 8 kapitol deo nevešlo
+  (804 px v 707) a „Hodnocení“ bylo uříznuté na okraji. Teď 707/707, od 992 px beze změny.
+
 ## Vydání 40 - 1. 12. 2026 - RELEASE `2e3ae9599972a18163db6aeda801b962f9fb7cdf`
 - Tablet 768-1199 px (audit body 3, 4, 5):
   - Hlavička v jedné řadě: logo, hledání (dřív 140 px, teď až 440 px), účet a košík. Dřív ikony spadly pod logo.
