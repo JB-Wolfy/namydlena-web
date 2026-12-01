@@ -100,7 +100,11 @@ Další na řadě:
 0. Popisy ostatních produktů do kostry s H2 (pak mají rejstřík). Pořadí na produkt (Kuba, 29. 11.): nová etiketa → nová fotka
    → nový popis ve stylu deo → zápis do Atlasu surovin. Nesourodé fotky v kartách se řeší přefocením, ne ořezem v CSS.
 1. Košík: odpočet do dopravy zdarma (600 Kč) ve stylu webu, upsell, hláška k dárku.
-2. Atlas `/atlas-surovin/` je live; nový výrobek / surovina / rozcestník podle **`docs/ATLAS.md`**. Další kapitoly s INCI. Kvíz B.U.B.L.I.N.A., Worker.
+2. Newsletter v pokladně (odloženo 1. 12., bod 8 v tabulce auditu): udělat až s Workerem pro B.U.B.L.I.N.U. Políčko „Nechci od Eli e-maily
+   s novinkami“ → Worker → SmartEmailing API (seznam „nechce novinky“ + automatizace odhlásí ze seznamů 8 a 3). NEJDE: doplněk Shoptet
+   Newslettery (nekupujeme), odeslání SE formuláře z pokladny na pozadí (ochrana proti botům), ručně přes poznámku (práce pro Eli).
+   Potom formulář v patičce a výhoda Klubu (automatizace „KLUB - průvodce“ ve SE už běží).
+3. Atlas `/atlas-surovin/` je live; nový výrobek / surovina / rozcestník podle **`docs/ATLAS.md`**. Další kapitoly s INCI. Kvíz B.U.B.L.I.N.A., Worker.
 
 UI/UX audit 28.-29. 11. (33 bodů, priorita, stav, kdo) žije v tabulce **Web audit - UI/UX backlog**:
 https://claude.ai/artifact/JbzAHxYiwTAMoM2SehQjwF (Claude Sheets, čte a píše se přes Claude Docs konektor).
