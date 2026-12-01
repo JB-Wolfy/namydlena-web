@@ -900,6 +900,7 @@ html.eli{
 .eli .eli-index__link{display:block;padding:14px 0 12px;border-bottom:2px solid transparent;font-size:15px;font-weight:500;color:var(--eli-muted);text-decoration:none}
 .eli .eli-index__link:hover,.eli .eli-index__link.is-active{color:var(--eli-forest);border-bottom-color:var(--eli-forest)}
 @media (min-width:768px){.eli .eli-index__list{gap:36px}}
+@media (min-width:768px) and (max-width:991px){.eli .eli-index__list{gap:20px}} /* 768 px: deo's 8 chapters were 804 px in 707, "Hodnocení" cut at the edge (1. 12. 2026) */
 /* ratings always visible under the description: people read them and can add one (stars link scrolls here) */
 .eli .p-detail-tabs-wrapper.eli-tabs-off #ratingTab{display:block !important;opacity:1;margin-top:48px;padding-top:40px;border-top:1px solid var(--eli-border);scroll-margin-top:90px}
 .eli .description-inner{display:block}  /* Classic makes it flex */
