@@ -600,6 +600,9 @@ html.eli{
 /* checkout step 1: preselected pickup shipping without a point (js pickupGuard) - the choice as a button (checked on krok-1, 390 + 1440 px) */
 .eli .radio-wrapper.eli-pickup-missing .new-widget-choose a{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 16px;border:1px solid var(--eli-forest);border-radius:999px;font-family:var(--eli-sans);font-weight:500;font-size:14px;line-height:1.2;color:var(--eli-forest);text-decoration:none;text-transform:none}
 .eli .radio-wrapper.eli-pickup-missing .new-widget-choose a:hover{background:var(--eli-forest);color:var(--eli-cream)}
+/* checkout step 3: newsletter opt-out (js newsOptOut), Shoptet's checkbox look, a quiet note under the label (krok-2, 390 + 1440 px) */
+.eli .eli-nonews label{line-height:1.45}
+.eli .eli-nonews__note{display:block;margin-top:2px;font-size:13px;color:var(--eli-muted)}
 /* Phones: the fixed header rides below the bar while it is on screen (js infoBar sets --eli-bar-off). Classic, 390 px, 28. 11. 2026. */
 @media (max-width:767px){
   .eli .top-navigation-bar{top:var(--eli-bar-off,0px) !important}
