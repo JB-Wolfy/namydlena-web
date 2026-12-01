@@ -627,6 +627,19 @@ html.eli{
 .eli #cart-widget .cart-free-shipping{left:var(--eli-gutter);right:var(--eli-gutter);width:auto;padding:12px 0;border-top:1px solid var(--eli-border);font-size:14px;line-height:1.45;text-align:center;color:var(--eli-ink)}
 .eli #cart-widget .cart-widget-button{padding:12px var(--eli-gutter) calc(14px + env(safe-area-inset-bottom));background:var(--eli-cream)}
 .eli #cart-widget .cart-widget-button .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;background:var(--eli-forest);border-color:var(--eli-forest);color:var(--eli-cream);font-family:var(--eli-sans);font-weight:500;font-size:16px;letter-spacing:.03em;text-transform:none}
+/* from 768 px the widget is a popover under the bag: note and button in the flow (absolute, they covered the quantity),
+   a thin line instead of Shoptet's shadow; 768-991 px Shoptet opened a full-screen panel on hover, now the same popover */
+@media (min-width:768px){
+  .eli #cart-widget{border:1px solid var(--eli-border);box-shadow:none}
+  .eli #cart-widget .cart-widget-products{padding-bottom:0}
+  .eli #cart-widget .cart-free-shipping{position:static;margin:0 var(--eli-gutter)}
+  .eli #cart-widget .cart-widget-button{position:static}
+}
+@media (min-width:768px) and (max-width:991px){
+  .eli #cart-widget{left:auto;right:11px;bottom:auto;width:430px;height:auto}
+  .eli #cart-widget .cart-widget-inner{width:auto;height:auto}
+  .eli #cart-widget .cart-widget-products{width:auto;height:auto;max-height:360px}
+}
 .eli .top-navigation-bar{background:var(--eli-cream);border-top:0;border-bottom:1px solid var(--eli-border);color:var(--eli-muted)}
 .eli .top-navigation-bar a,.eli .top-navigation-bar .top-nav-button{color:var(--eli-muted);font-size:13px;letter-spacing:.02em}
 .eli .top-navigation-bar a:hover,.eli .top-navigation-bar .top-nav-button:hover{color:var(--eli-forest)}
