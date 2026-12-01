@@ -64,12 +64,6 @@
     ratingsUrl: '/hodnoceni-obchodu/',
     ratingsShow: 3,
     ratingsCount: 'hodnocení obchodu',
-    /* checkout step 3: opt-out of newsletters (newsOptOut). Customers get news under the customer exception
-       (§ 7/3 z. 480/2004); this is the refusal offered when the e-mail is collected. Ticked = the e-mail goes to the
-       SmartEmailing web form 12 -> list 33 "Nechce novinky (pokladna)" -> automation unsubscribes it from lists 8 + 3 after 1 h. */
-    noNews: 'Nechci od Eli e-maily s novinkami z dílny',
-    noNewsNote: 'Posílám je jen občas a odhlásit se dá jedním klikem.',
-    noNewsForm: 'https://app.smartemailing.cz/public/web-forms-v2/display-form/673365-k697iegvtlrv2j0sfrskk5inunao5ql1lhdb0a6tdnmf6l2yz92v0pkb3di11a80rtz88wzwjess5gt3h9pfyaez7qpy1bgl7mnu',
     /* checkout step 1: shipping with a pickup point (pickupGuard) */
     pickupChoose: 'Vybrat výdejní místo',
     /* links from the top bar that join the main menu (the rest stays in the footer) */
@@ -825,39 +819,7 @@
       .then(function () { giftsBusy = false; });
   }
 
-  /* Checkout step 3 (/objednavka/krok-2/): "Nechci od Eli e-maily…" next to Shoptet's own registration checkbox
-     (fieldset.stay-in-touch). The checkbox has no name, so Shoptet never sees it and the order is untouched.
-     Ticked + valid e-mail at "Objednat" = one beacon with the e-mail to the SmartEmailing form (see T.noNewsForm).
-     Checked 1. 12. 2026 on krok-2, Classic, 390 + 1440 px. */
-  var noNewsSent = false;
-  function newsOptOut() {
-    var form = $('#order-form'), email = $('#email');
-    var place = $('#order-form fieldset.stay-in-touch');
-    if (!form || !email || !place || $('#eli-no-news')) return;
-    var g = el('div', 'form-group eli-nonews');
-    g.innerHTML = '<input type="checkbox" id="eli-no-news"><label for="eli-no-news" class="whole-width">' + T.noNews +
-      '<span class="eli-nonews__note">' + T.noNewsNote + '</span></label>';
-    place.appendChild(g);
-    if (document.documentElement.dataset.eliNoNews) return;
-    document.documentElement.dataset.eliNoNews = '1';
-    var send = function (e) {
-      var isOrder = e.type === 'submit' ? e.target.id === 'order-form' : !!(e.target.closest && e.target.closest('#orderFormButton'));
-      var box = $('#eli-no-news'), mail = ($('#email') || {}).value || '';
-      if (!isOrder || noNewsSent || !box || !box.checked || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.trim())) return;
-      noNewsSent = true;
-      var d = new FormData();
-      d.append('fields[df_emailaddress]', mail.trim());
-      d.append('referrer', location.href);
-      d.append('_submit', 'Odeslat');
-      d.append('_do', 'webFormHtmlRenderer-webFormForm-submit');
-      if (navigator.sendBeacon) navigator.sendBeacon(T.noNewsForm, d);
-      else fetch(T.noNewsForm, { method: 'POST', body: d, mode: 'no-cors', keepalive: true });
-    };
-    document.addEventListener('click', send, true);
-    document.addEventListener('submit', send, true);
-  }
-
-  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, giftsBlock, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, unitPriceTidy, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs, pickupGuard, newsOptOut];
+  var FEATURES = [infoBar, badgePreview, footerBrand, oneMenu, accountIcon, instagramStrip, giftsBlock, homepagePicks, homepageBlog, homepageRatings, splitNames, stockState, unitPriceTidy, productFrame, buyOrder, productModules, sectionIndex, stickyCart, atlasTabs, pickupGuard];
 
   function run() {
     FEATURES.forEach(function (f) {
