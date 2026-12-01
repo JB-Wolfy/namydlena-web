@@ -607,26 +607,26 @@ html.eli{
   /* a popup or the menu covers the page from the top: the header goes back to 0 so it sits on the popup's own 50 px */
   .eli :is(.user-action-visible,.navigation-window-visible) .top-navigation-bar{top:0 !important}
   .eli :is(.user-action-visible,.navigation-window-visible) #header{top:50px !important}
-
-  /* Cart widget (tap on the cart icon): Shoptet's table row and empty 670 px list become a calm list,
-     free-shipping note and a full-width button at the bottom. Product page, Classic, 390 px, 28. 11. 2026. */
-  .eli #cart-widget{background:var(--eli-cream)}
-  .eli #cart-widget .cart-widget-products{padding:8px var(--eli-gutter) 0}
-  .eli #cart-widget .cart-widget-product{display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"img name del" "img qty qty";gap:6px 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--eli-border)}
-  .eli #cart-widget .cart-widget-product > div{display:block;padding:0;border:0;width:auto;vertical-align:top}
-  .eli #cart-widget .cart-widget-product-image{grid-area:img}
-  .eli #cart-widget .cart-widget-product-image img{display:block;width:64px;height:64px;object-fit:cover;border-radius:var(--eli-r-photo)}
-  .eli #cart-widget .cart-widget-product-name{grid-area:name;display:flex !important;flex-direction:column;gap:2px;text-align:left}
-  .eli #cart-widget .cart-widget-product-name strong{font-weight:400}
-  .eli #cart-widget .cart-widget-product-name a{font-family:var(--eli-serif);font-size:16px;line-height:1.3;color:var(--eli-forest);text-decoration:none}
-  .eli #cart-widget .cart-widget-product-name span{font-weight:500;font-size:15px;color:var(--eli-ink)}
-  .eli #cart-widget .cart-widget-product-amount{grid-area:qty;display:flex !important;align-items:center;gap:8px}
-  .eli #cart-widget .cart-widget-product-unit{display:none !important}
-  .eli #cart-widget .cart-widget-product-delete{grid-area:del}
-  .eli #cart-widget .cart-free-shipping{left:var(--eli-gutter);right:var(--eli-gutter);width:auto;padding:12px 0;border-top:1px solid var(--eli-border);font-size:14px;line-height:1.45;text-align:center;color:var(--eli-ink)}
-  .eli #cart-widget .cart-widget-button{padding:12px var(--eli-gutter) calc(14px + env(safe-area-inset-bottom));background:var(--eli-cream)}
-  .eli #cart-widget .cart-widget-button .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;background:var(--eli-forest);border-color:var(--eli-forest);color:var(--eli-cream);font-family:var(--eli-sans);font-weight:500;font-size:16px;letter-spacing:.03em;text-transform:none}
 }
+/* Cart widget: Shoptet's table row (uppercase name, spinner, empty 670 px list) becomes a calm list,
+   free-shipping note and a full-width button. Phones: full screen; from 768 px the hover popover.
+   Product page, Classic, 390 / 768 / 1024 / 1440 px, 1. 12. 2026 (was phone-only until v40). */
+.eli #cart-widget{background:var(--eli-cream)}
+.eli #cart-widget .cart-widget-products{padding:8px var(--eli-gutter) 0}
+.eli #cart-widget .cart-widget-product{display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"img name del" "img qty qty";gap:6px 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--eli-border)}
+.eli #cart-widget .cart-widget-product > div{display:block;padding:0;border:0;width:auto;vertical-align:top}
+.eli #cart-widget .cart-widget-product-image{grid-area:img}
+.eli #cart-widget .cart-widget-product-image img{display:block;width:64px;height:64px;object-fit:cover;border-radius:var(--eli-r-photo)}
+.eli #cart-widget .cart-widget-product-name{grid-area:name;display:flex !important;flex-direction:column;gap:2px;text-align:left}
+.eli #cart-widget .cart-widget-product-name strong{font-weight:400}
+.eli #cart-widget .cart-widget-product-name a{font-family:var(--eli-serif);font-size:16px;line-height:1.3;color:var(--eli-forest);text-decoration:none}
+.eli #cart-widget .cart-widget-product-name span{font-weight:500;font-size:15px;color:var(--eli-ink)}
+.eli #cart-widget .cart-widget-product-amount{grid-area:qty;display:flex !important;align-items:center;gap:8px}
+.eli #cart-widget .cart-widget-product-unit{display:none !important}
+.eli #cart-widget .cart-widget-product-delete{grid-area:del}
+.eli #cart-widget .cart-free-shipping{left:var(--eli-gutter);right:var(--eli-gutter);width:auto;padding:12px 0;border-top:1px solid var(--eli-border);font-size:14px;line-height:1.45;text-align:center;color:var(--eli-ink)}
+.eli #cart-widget .cart-widget-button{padding:12px var(--eli-gutter) calc(14px + env(safe-area-inset-bottom));background:var(--eli-cream)}
+.eli #cart-widget .cart-widget-button .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;background:var(--eli-forest);border-color:var(--eli-forest);color:var(--eli-cream);font-family:var(--eli-sans);font-weight:500;font-size:16px;letter-spacing:.03em;text-transform:none}
 .eli .top-navigation-bar{background:var(--eli-cream);border-top:0;border-bottom:1px solid var(--eli-border);color:var(--eli-muted)}
 .eli .top-navigation-bar a,.eli .top-navigation-bar .top-nav-button{color:var(--eli-muted);font-size:13px;letter-spacing:.02em}
 .eli .top-navigation-bar a:hover,.eli .top-navigation-bar .top-nav-button:hover{color:var(--eli-forest)}
@@ -707,6 +707,27 @@ html.eli{
   .eli .menu-helper > ul{background:var(--eli-cream);border-color:var(--eli-border)}
 }
 
+/* Tablet 768-1199 px: Shoptet keeps the 3-column header from 992 px only, below it the icons wrapped under the logo
+   and the search shrank to 140 px; the menu lost two items into the "..." helper. Logo, search and icons stay on one row,
+   the menu gets tighter spacing; under 992 px "Prodejní místa" leaves the bar (it is in the footer and on Můj příběh).
+   Home + product deo, Classic, 768 / 900 / 1024 / 1199 px, 1. 12. 2026 (audit item 3). */
+@media (min-width:768px) and (max-width:1199px){
+  .eli #header .header-top{flex-wrap:nowrap;gap:24px}
+  .eli #header .site-name-wrapper,
+  .eli #header .navigation-buttons{flex:0 0 auto;width:auto}
+  .eli #header .search{flex:1 1 auto;min-width:0;width:auto;max-width:440px;margin:0 auto}
+  .eli #header .navigation-buttons{margin-left:auto}
+  .eli .navigation-in > ul > li > a,
+  .eli .navigation-in > ul > li > a:hover,
+  .eli .navigation-in > ul > li.ext.exp > a{padding:19px 14px;font-size:13px;letter-spacing:.08em}
+}
+@media (min-width:768px) and (max-width:991px){
+  .eli .navigation-in > ul > li > a,
+  .eli .navigation-in > ul > li > a:hover,
+  .eli .navigation-in > ul > li.ext.exp > a{padding:19px 12px}
+  .eli .navigation-in > ul > li.eli-menu-extra:last-child{display:none}
+}
+
 /* 5.5 Product cards (homepage, category, related). The photo keeps Shoptet's own ratio;
    multiply blends a white photo background into the card colour. */
 .eli .products-block{border:0}
@@ -777,6 +798,9 @@ html.eli{
 /* 6.1 Top part */
 .eli .p-detail{padding-top:8px}
 @media (min-width:768px){.eli .p-detail{padding-top:32px}}
+/* tablet: Shoptet stacks photo and buy column until 1200 px (col-lg-6), so the price sat under a 1100 px photo.
+   Two columns from 768 px. Product deo + balzám, Classic, 768 / 1024 px, 1. 12. 2026 (audit item 5). */
+@media (min-width:768px) and (max-width:1199px){.eli .product-top > .p-image-wrapper,.eli .product-top > .p-info-wrapper{width:50%}}
 .eli .p-detail-inner-header h1{margin:0 0 14px;font-family:var(--eli-serif);font-weight:400;font-size:32px;line-height:1.15;color:var(--eli-forest);text-transform:none;letter-spacing:0} /* normal case like cards and tiles (decision 11/2026) */
 .eli .p-detail-inner-header h1 .eli-type{margin-top:10px;font-size:16px;letter-spacing:.04em;text-transform:none}
 @media (min-width:768px){.eli .p-detail-inner-header h1{font-size:40px}}
